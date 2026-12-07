@@ -179,6 +179,7 @@ function CardView({ c, demo }: { c: C.Card; demo: boolean }) {
   return (
     <motion.div key="card" variants={viewV} initial="hidden" animate="show" exit="exit">
       <div id="status" role="status" className="mb-3 rounded-2xl bg-[var(--fy-amber-bg)] px-4 py-3 leading-[1.8] text-[var(--fy-amber)]"><ShieldAlert className="me-2 inline h-5 w-5" />{demo ? "بطاقة تجريبية: كل بياناتها مثال." : "بيانات مدخلة من صاحب البطاقة وغير موثّقة طبياً."}</div>
+      {(() => { const t = Date.parse(c[9]); const m = Number.isFinite(t) ? Math.floor((Date.now() - t) / 2629800000) : 0; return m >= 12 ? <div id="stale" className="mb-3 rounded-2xl bg-[var(--fy-amber-bg)] px-4 py-3 leading-[1.8] text-[var(--fy-amber)]">أُنشئت هذه البطاقة قبل {m} شهراً تقريباً. راجع الأدوية والحالات وجهة الاتصال إن تغيّر شيء، وأنشئ بطاقة محدّثة.</div> : null; })()}
       <div className="grid gap-3 sm:gap-4 md:grid-cols-[1fr_300px]">
         <Card><div id="paper">
           <div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="text-sm text-muted-foreground">بطاقة طوارئ صحية</p><h1 id="c-name" className="mt-1 break-words text-[28px] font-bold leading-[1.4]">{c[1]}</h1>{age !== null && age >= 0 && age < 130 ? <p className="text-muted-foreground">العمر: {age} سنة</p> : null}</div>
@@ -230,10 +231,10 @@ function SettingsView({ dark, setDark, accent, setAccent }: { dark: boolean; set
 const ACCENTS = [["#c9482b", "مرجاني"], ["#257de0", "أزرق"], ["#0f7f6b", "أخضر"], ["#6d3f9e", "بنفسجي"]];
 
 export default function App() {
-  const [hash, setHash] = useState(location.hash.slice(1)), [dark, setDark] = useState(() => localStorage.getItem("sijil-xx-dark") === "1"), [accent, setAccent] = useState(() => localStorage.getItem("sijil-xx-accent") || "#c9482b");
+  const [hash, setHash] = useState(location.hash.slice(1)), [dark, setDark] = useState(() => localStorage.getItem("sijil-xx-dark") !== "0"), [accent, setAccent] = useState(() => localStorage.getItem("sijil-xx-accent") || "#c9482b");
   const [, tick] = useState(0);
   useEffect(() => { const h = () => { setHash(location.hash.slice(1)); scrollTop(); tick((x) => x + 1); }; addEventListener("hashchange", h); return () => removeEventListener("hashchange", h); }, []);
-  useEffect(() => { localStorage.setItem("sijil-xx-dark", dark ? "1" : "0"); localStorage.setItem("sijil-xx-accent", accent); document.documentElement.style.background = dark ? "#07151d" : "#d4e8f2"; }, [dark, accent]);
+  useEffect(() => { localStorage.setItem("sijil-xx-dark", dark ? "1" : "0"); localStorage.setItem("sijil-xx-accent", accent); document.documentElement.style.background = dark ? "#06141b" : "#d4e8f2"; }, [dark, accent]);
   const parsed = useMemo(() => (hash.startsWith("r=") ? C.parse(hash) : null), [hash]);
   const view: View = hash === "new" ? "new" : hash === "settings" ? "settings" : "home";
   const go = (v: View) => { location.hash = NAV.find((n) => n.id === v)!.hash || "#"; };
