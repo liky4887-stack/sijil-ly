@@ -12,15 +12,15 @@ const TITLES: [string, string, number, number, number, number][] = [
   ["يمسحه من يجدك،", "فتظهر البطاقة.", 0.7, 0.76, 0.9, 0.96],
 ];
 const CSS = `
-.S{--bg:#070d18;--fg:#eef4ff;--mut:#9fb0c8;--coral:#ff7a59;--glass:rgba(255,255,255,.07);--gb:rgba(255,255,255,.16);background:var(--bg);color:var(--fg);font-family:"Plex","Segoe UI",Tahoma,sans-serif;min-height:100vh;overflow-x:clip}
+.S{--bg:#06141b;--fg:#e9f5f7;--mut:#8fb0b8;--coral:#ff7a59;--teal:#7fd6dd;--glass:rgba(160,225,235,.07);--gb:rgba(160,225,235,.18);background:var(--bg);color:var(--fg);font-family:"Plex","Segoe UI",Tahoma,sans-serif;min-height:100vh;overflow-x:clip}
 .S *{box-sizing:border-box}
 .S .hd{position:fixed;inset-inline:0;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:12px clamp(14px,3vw,32px)}
 .S .gl{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 20px 50px -20px rgba(0,0,0,.6)}
-.S .pill{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:4px 22px 4px 4px;font:600 16px "Plex",sans-serif;text-decoration:none;color:#0a1020;background:linear-gradient(180deg,#ffd0c0,#ff8d6c);box-shadow:inset 0 1px 0 rgba(255,255,255,.7),0 10px 30px -8px rgba(255,122,89,.6);transition:gap .25s}
-.S .pill i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#0a1020;color:#fff;font-style:normal}
+.S .pill{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:4px 22px 4px 4px;font:600 16px "Plex",sans-serif;text-decoration:none;color:#1a0c08;background:linear-gradient(180deg,#ff9a7c,#ff6f4c);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 30px -8px rgba(255,122,89,.5);transition:gap .25s}
+.S .pill i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#06141b;color:#fff;font-style:normal}
 .S .pill:hover{gap:16px}.S .pill.pad{padding:4px 4px 4px 22px}
 .S a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
-.S .sk{display:block;height:10px;border-radius:10px;background:rgba(255,255,255,.14)}
+.S .sk{display:block;height:10px;border-radius:10px;background:rgba(160,225,235,.16)}
 .S .aur{position:absolute;inset:-10%;filter:blur(60px);z-index:0}
 .S .aur i{position:absolute;border-radius:50%}
 .S .chip{display:inline-flex;gap:6px;align-items:center;border-radius:99px;padding:4px 12px;font-size:12.5px;background:rgba(255,255,255,.08);border:1px solid var(--gb)}
@@ -45,7 +45,7 @@ function Card({ qr, fill, qrP, scan }: { qr: string; fill: MotionValue<number>; 
   const qf = useMotionTemplate`blur(${qb}px)`;
   const sy = useTransform(scan, [0, 1], ["0%", "100%"]);
   return <div className="gl" style={{ width: "min(84vw,360px)", borderRadius: 30, padding: 22, position: "relative" }}>
-    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><b style={{ fontSize: 15 }}>بطاقة طوارئ صحية</b><span className="chip" style={{ color: "#7ef0c0" }}>✓ بدون إنترنت</span></div>
+    <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><b style={{ fontSize: 15 }}>بطاقة طوارئ صحية</b><span className="chip" style={{ color: "var(--teal)" }}>✓ بدون إنترنت</span></div>
     <div style={{ display: "grid", gap: 14, margin: "20px 0" }}>{rows.map((r, k) => <div key={r[0]} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 18 }}><span style={{ fontSize: 12.5, color: "var(--mut)", flex: "none" }}>{r[0]}</span><div style={{ flex: 1, display: "flex", justifyContent: "flex-start" }}><FillBar p={fill} w={r[1]} k={k} /></div></div>)}</div>
     <motion.div style={{ opacity: qo, scale: qs, filter: qf, display: "grid", placeItems: "center", position: "relative" }}>
       <div style={{ background: "#fff", padding: 9, borderRadius: 14, position: "relative", overflow: "hidden" }}>{qr ? <img alt="" src={qr} width={150} height={150} style={{ display: "block", imageRendering: "pixelated" }} /> : null}<motion.i style={{ position: "absolute", insetInline: 0, height: 3, top: sy, background: "linear-gradient(90deg,transparent,#ff7a59,transparent)", boxShadow: "0 0 14px #ff7a59" }} /></div>
@@ -58,10 +58,10 @@ function FillBar({ p, w, k }: { p: MotionValue<number>; w: number; k: number }) 
 }
 function Phone({ p, qr }: { p: MotionValue<number>; qr: string }) {
   const y = useTransform(p, [0, 1], ["70%", "0%"]), o = useTransform(p, [0, 0.4, 1], [0, 1, 1]);
-  return <motion.div aria-hidden="true" className="gl" style={{ position: "absolute", left: "50%", bottom: "-6%", width: "min(60vw,250px)", marginLeft: "calc(min(60vw,250px) / -2)", translateX: "var(--px)", height: "min(42svh,380px)", borderRadius: "34px 34px 0 0", y, opacity: o, padding: 14, background: "rgba(8,14,28,.82)", border: "2px solid rgba(255,255,255,.3)", overflow: "hidden" }}>
+  return <motion.div aria-hidden="true" className="gl" style={{ position: "absolute", left: "50%", bottom: "-6%", width: "min(60vw,250px)", marginLeft: "calc(min(60vw,250px) / -2)", translateX: "var(--px)", height: "min(42svh,380px)", borderRadius: "34px 34px 0 0", y, opacity: o, padding: 14, background: "rgba(6,20,27,.86)", border: "2px solid rgba(255,255,255,.3)", overflow: "hidden" }}>
     <div style={{ height: 6, width: 64, borderRadius: 6, background: "rgba(255,255,255,.3)", margin: "0 auto 14px" }} />
     <div style={{ borderRadius: 18, background: "rgba(255,255,255,.08)", padding: 14 }}><b style={{ fontSize: 13 }}>بطاقة طوارئ صحية</b><div style={{ display: "grid", gap: 9, marginTop: 12 }}><i className="sk" style={{ width: "70%" }} /><i className="sk" style={{ width: "50%" }} /><i className="sk" style={{ width: "62%" }} /></div></div>
-    <div style={{ marginTop: 12, borderRadius: 99, background: "linear-gradient(180deg,#8df2c4,#3ac98e)", color: "#05261a", textAlign: "center", padding: "10px 0", fontWeight: 700, fontSize: 14 }}>اتصال بجهة الطوارئ</div>
+    <div style={{ marginTop: 12, borderRadius: 99, background: "linear-gradient(180deg,#ff9a7c,#ff6f4c)", color: "#1a0c08", textAlign: "center", padding: "10px 0", fontWeight: 700, fontSize: 14 }}>اتصال بجهة الطوارئ</div>
   </motion.div>;
 }
 function Story({ qr }: { qr: string }) {
@@ -81,8 +81,8 @@ function Story({ qr }: { qr: string }) {
   return (
     <div ref={ref} style={{ height: "520svh", position: "relative" }}>
       <motion.div style={{ position: "sticky", top: 0, height: "100svh", padding: pad }}>
-        <motion.div style={{ position: "relative", height: "100%", overflow: "hidden", borderRadius: rad, background: "radial-gradient(120% 90% at 50% 0%,#12315a 0%,#08111f 60%)", isolation: "isolate" }}>
-          <motion.div className="aur" style={{ y: auro }} aria-hidden="true"><i style={{ width: "46vmax", height: "46vmax", background: "#1b4b8f", top: "10%", insetInlineStart: "-8%", opacity: 0.8 }} /><i style={{ width: "34vmax", height: "34vmax", background: "#7a2f4a", bottom: "-10%", insetInlineEnd: "-6%", opacity: 0.55 }} /><i style={{ width: "24vmax", height: "24vmax", background: "#0f7a77", top: "40%", insetInlineEnd: "28%", opacity: 0.5 }} /></motion.div>
+        <motion.div style={{ position: "relative", height: "100%", overflow: "hidden", borderRadius: rad, background: "radial-gradient(120% 90% at 50% 0%,#0f3b4d 0%,#06141b 62%)", isolation: "isolate" }}>
+          <motion.div className="aur" style={{ y: auro }} aria-hidden="true"><i style={{ width: "46vmax", height: "46vmax", background: "#0d5563", top: "10%", insetInlineStart: "-8%", opacity: 0.75 }} /><i style={{ width: "34vmax", height: "34vmax", background: "#12365e", bottom: "-10%", insetInlineEnd: "-6%", opacity: 0.6 }} /><i style={{ width: "24vmax", height: "24vmax", background: "#ff7a59", top: "58%", insetInlineEnd: "30%", opacity: 0.12 }} /></motion.div>
           {TITLES.map((_, i) => <T key={i} p={p} i={i} first={i === 0} />)}
           <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "flex-start", zIndex: 2 }}>
             <motion.div style={{ scale: cardS, y: cardY, x: cardX, transformOrigin: "center top" }}><Card qr={qr} fill={fill} qrP={qrP} scan={scan} /></motion.div>
@@ -121,7 +121,7 @@ export default function Land() {
       </section>
       <section id="how" style={{ padding: "30px 20px 80px", maxWidth: 1080, margin: "0 auto" }}>
         <h2 style={{ fontSize: "clamp(28px,5vw,48px)", margin: "0 0 28px" }}><Pull text="ثلاث خطوات" /></h2>
-        <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))" }}>{STEPS.map((s, i) => <Rev key={i} delay={i * 0.1}><div className="gl" style={{ borderRadius: 26, padding: 24, height: "100%", minHeight: 220 }}><span style={{ fontSize: 64, fontWeight: 600, lineHeight: 1, color: "rgba(255,255,255,.22)" }}>{["١", "٢", "٣"][i]}</span><h3 style={{ margin: "14px 0 8px", fontSize: 21 }}>{s[0]}</h3><p style={{ margin: 0, color: "var(--mut)", lineHeight: 1.95 }}>{s[1]}</p></div></Rev>)}</div>
+        <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))" }}>{STEPS.map((s, i) => <Rev key={i} delay={i * 0.1}><div className="gl" style={{ borderRadius: 26, padding: 24, height: "100%", minHeight: 220 }}><span style={{ fontSize: 64, fontWeight: 600, lineHeight: 1, color: "rgba(160,225,235,.22)" }}>{["١", "٢", "٣"][i]}</span><h3 style={{ margin: "14px 0 8px", fontSize: 21 }}>{s[0]}</h3><p style={{ margin: 0, color: "var(--mut)", lineHeight: 1.95 }}>{s[1]}</p></div></Rev>)}</div>
       </section>
       <section id="feat" style={{ padding: "20px 20px 90px", maxWidth: 1080, margin: "0 auto" }}>
         <h2 style={{ fontSize: "clamp(28px,5vw,48px)", margin: "0 0 28px" }}><Pull text="ما فيه فعلاً اليوم" /></h2>
