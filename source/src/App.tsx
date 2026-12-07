@@ -4,6 +4,7 @@ import { AnimatePresence, MotionConfig, motion, useAnimate, useReducedMotion } f
 import { ArrowUpRight, Check, FilePlus2, Moon, Settings, ShieldAlert, Sun, Lock, Copy, Printer, ImageUp, type LucideIcon, Download, Share2, Upload } from "./icons";
 import { STYLE, FONT_CSS, E_OUT, E_INOUT, viewV, cardV, Card, CardTitle, Chip, Seg, Magnetic, CountUp, ViewHead } from "./kit";
 import * as C from "./core";
+import Land from "./Land";
 import { exportBackup, importBackup, downloadQr, waUrl } from "./extras";
 import { GLASS } from "./glass";
 import { HeartPulse, Phone, QrCode, KeyRound, Unlock } from "./icons";
@@ -226,44 +227,6 @@ function SettingsView({ dark, setDark, accent, setAccent }: { dark: boolean; set
 }
 const ACCENTS = [["#c9482b", "مرجاني"], ["#257de0", "أزرق"], ["#0f7f6b", "أخضر"], ["#6d3f9e", "بنفسجي"]];
 
-const LAND_STEPS = [["اكتب بياناتك الطارئة", "الاسم وفصيلة الدم والحساسية والأدوية والحالات المزمنة وجهة اتصال. كل الحقول عدا الاسم اختيارية."], ["احصل على رمز QR", "تحفظ الرمز كصورة على شاشة القفل أو في المحفظة، أو تطبعه وتحمله معك. تتوقف الخصوصية على ما تكتبه فيه."], ["يمسحه من يجدك", "يفتح أي شخص الرمز بكاميرا هاتفه فتظهر البطاقة بوضوح مع زر اتصال. ملاحظاتك الحساسة اختيارية ومشفّرة برقم سري."]];
-const LAND_LIMITS = ["البيانات مدخلة من صاحبها وغير موثّقة طبياً ولا من جهة صحية. لا تُستخدم بديلاً عن السجل الطبي.", "من يملك الرمز أو الرابط يقرأ البطاقة الأساسية. لا تضع فيها ما لا تريد أن يراه من يجد الرمز.", "الملاحظات المشفّرة محمية برقم سري تختاره، وإن نسيته فلا يمكن استعادتها.", "البيانات على جهازك فقط، فاحفظ نسخة احتياطية. نموذج أولي يعمل فعلاً، وليس له مستخدمون حتى الآن."];
-function HeroVisual() {
-  const [qr] = useState(() => { try { return C.qrDataUrl(location.href.split("#")[0], 4); } catch { return ""; } });
-  const line = (w: string) => <span className="block h-2.5 rounded-full bg-[var(--fy-soft)]" style={{ width: w }} />;
-  return (
-    <div aria-hidden="true" className="relative mx-auto w-full max-w-[380px]">
-      <div className="absolute -inset-4 -z-10 rounded-[36px] bg-[var(--fy-soft)] opacity-70 blur-2xl" />
-      <motion.div initial={{ opacity: 0, y: 14 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, ease: E_OUT }} className="rounded-[26px] bg-card p-6 shadow-[var(--fy-shadow)]">
-        <div className="flex items-start justify-between"><div><p className="text-[12px] text-muted-foreground">بطاقة طوارئ صحية</p><div className="mt-2 grid gap-2">{line("130px")}{line("90px")}</div></div>
-          <span className="inline-flex items-center gap-1 rounded-full bg-[var(--fy-soft)] px-2.5 py-1 text-[12px] font-semibold text-[var(--fy-text)]"><Check className="h-3.5 w-3.5" />تعمل بدون إنترنت</span></div>
-        <div className="mt-5 grid gap-2.5">{["فصيلة الدم", "الحساسية", "جهة الاتصال"].map((x) => <div key={x} className="flex items-center justify-between gap-6 text-[12px] text-muted-foreground"><span>{x}</span>{line("44%")}</div>)}</div>
-        <div className="mt-6 grid place-items-center">{qr ? <img alt="" src={qr} className="h-[120px] w-[120px] rounded-lg bg-white p-1.5" style={{ imageRendering: "pixelated" }} /> : null}</div>
-      </motion.div>
-    </div>
-  );
-}
-function Landing() {
-  return (
-    <motion.div key="landing" variants={viewV} initial="hidden" animate="show" exit="exit" className="mx-auto w-full max-w-[1080px]">
-      <section className="grid items-center gap-10 py-6 sm:py-12 lg:grid-cols-[1.1fr_.9fr]">
-        <div>
-          <p className="mb-4 inline-flex items-center gap-2 rounded-full bg-[var(--fy-soft)] px-3.5 py-1 text-[13px] font-semibold text-[var(--fy-text)]"><span className="h-1.5 w-1.5 rounded-full bg-current" />بدون حساب وبدون خادم</p>
-          <h1 className="text-[40px] font-bold leading-[1.3] sm:text-[58px]">بطاقتك الصحية<br />في رمز واحد.</h1>
-          <p className="mt-5 max-w-[50ch] text-[17px] leading-[2] text-muted-foreground">فصيلة الدم والحساسية والأدوية وجهة اتصال للطوارئ، في رمز QR يُقرأ بأي كاميرا بدون إنترنت. البيانات في الرابط نفسه لا على خادم.</p>
-          <div className="mt-7 flex flex-wrap gap-3"><Magnetic onClick={() => (location.hash = "#new")} className="fy-primary">بطاقة جديدة</Magnetic><a href="#app" className="fy-ghost fy-focus inline-flex h-12 items-center rounded-full px-7 font-medium">افتح التطبيق</a></div>
-        </div>
-        <HeroVisual />
-      </section>
-      <section className="grid gap-6 border-t border-[var(--border)] py-12 md:grid-cols-[.8fr_1.2fr]"><h2 className="text-[26px] font-bold leading-[1.5]">في الطوارئ، لا أحد يعرف ما تعرفه.</h2><p className="max-w-[60ch] text-[17px] leading-[2] text-muted-foreground">فصيلة دمك، حساسيتك من دواء ما، وأدويتك الدائمة معلومات تنقذ وقتاً حين لا تستطيع الكلام. تضيع في الذاكرة أو في ورقة قديمة، ولا يملك من حولك طريقة سريعة للوصول إليها.</p></section>
-      <section className="border-t border-[var(--border)] py-12"><h2 className="text-[26px] font-bold">كيف يعمل، في ثلاث خطوات</h2>
-        <ol className="relative mt-8 grid gap-8 before:absolute before:inset-y-2 before:start-[17px] before:w-[2px] before:bg-[var(--border)] md:grid-cols-3 md:before:hidden">{LAND_STEPS.map((x, i) => <li key={i} className="relative flex gap-5 md:block"><span className="fy-primary relative z-10 grid h-9 w-9 flex-none place-items-center rounded-full font-bold">{i + 1}</span><div className="md:mt-4"><h3 className="text-[19px] font-semibold">{x[0]}</h3><p className="mt-1.5 leading-[1.95] text-muted-foreground">{x[1]}</p></div></li>)}</ol></section>
-      <section className="grid gap-6 border-t border-[var(--border)] py-12 md:grid-cols-[.8fr_1.2fr]"><div><h2 className="text-[26px] font-bold">حدود صريحة</h2><p className="mt-2 text-muted-foreground">نقولها قبل أن تسأل.</p></div><ul className="grid gap-3">{LAND_LIMITS.map((x) => <li key={x} className="flex gap-3 leading-[1.9]"><span className="mt-[13px] h-1.5 w-1.5 flex-none rounded-full bg-[var(--fy-mark)]" /><span className="text-muted-foreground">{x}</span></li>)}</ul></section>
-      <section className="fy-hero relative mb-8 rounded-[28px] px-6 py-10 sm:px-10"><h2 className="text-[26px] font-bold">اصنع بطاقتك الآن</h2><p className="mt-2 max-w-[50ch] leading-[1.9] opacity-80">لا حساب ولا تثبيت.</p><a href="#new" className="relative z-10 mt-5 inline-flex h-12 items-center rounded-full bg-white px-7 font-semibold text-[#14202a] transition-transform active:scale-[.97]">بطاقة جديدة</a></section>
-    </motion.div>
-  );
-}
-
 export default function App() {
   const [hash, setHash] = useState(location.hash.slice(1)), [dark, setDark] = useState(() => localStorage.getItem("sijil-xx-dark") === "1"), [accent, setAccent] = useState(() => localStorage.getItem("sijil-xx-accent") || "#c9482b");
   const [, tick] = useState(0);
@@ -275,6 +238,7 @@ export default function App() {
   const stats = { total: C.getHist().length };
   const demo = false;
   const landing = hash === "";
+  if (landing) return <MotionConfig reducedMotion="user"><style>{FONT_CSS}</style><Land /></MotionConfig>;
   return (
     <MotionConfig reducedMotion="user">
       <style>{STYLE}{FONT_CSS}{GLASS}{"@media print{.fy-root>div>aside,.fy-root nav,.fy-root header,.fy-root footer{display:none!important}.fy-root{background:#fff!important}}"}</style>
@@ -291,7 +255,7 @@ export default function App() {
             <main>
               {hash.startsWith("r=") && !parsed ? <Card><p role="alert" className="text-[var(--fy-rose)]">رابط البطاقة غير صالح أو مقطوع.</p><a href="#app" className="fy-primary mt-3 flex h-12 items-center justify-center rounded-full font-medium">الرئيسية</a></Card> : null}
               <AnimatePresence mode="wait">
-                {landing ? <Landing key="l" /> : parsed ? <CardView key={C.toHash(parsed).slice(-20)} c={parsed} demo={demo} /> : view === "new" ? <NewView key="n" /> : view === "settings" ? <SettingsView key="s" dark={dark} setDark={setDark} accent={accent} setAccent={setAccent} /> : <HomeView key="h" />}
+                {parsed ? <CardView key={C.toHash(parsed).slice(-20)} c={parsed} demo={demo} /> : view === "new" ? <NewView key="n" /> : view === "settings" ? <SettingsView key="s" dark={dark} setDark={setDark} accent={accent} setAccent={setAccent} /> : <HomeView key="h" />}
               </AnimatePresence>
             </main>
             <footer className="mt-8 border-t border-[var(--border)] px-1 pt-4 text-[13px] leading-[1.9] text-[var(--fy-faint)]">
