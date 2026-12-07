@@ -1,1 +1,1 @@
-ثيم التصميم: قطعة مجانية من Code and Chill (21st.dev). الخطوط OFL.
+Design: Liquid Glass Insights Dashboard by automateflows (21st.dev), restyled. Fonts OFL. qrcode-generator MIT, jsQR Apache-2.0.

@@ -3,6 +3,7 @@ import { AnimatePresence, MotionConfig, motion, useAnimate, useReducedMotion } f
 import { ArrowUpRight, Check, FilePlus2, Moon, Settings, ShieldAlert, Sun, Lock, Copy, Printer, ImageUp, type LucideIcon } from "lucide-react";
 import { STYLE, FONT_CSS, E_OUT, E_INOUT, viewV, cardV, Card, CardTitle, Chip, Seg, Magnetic, CountUp, ViewHead } from "./kit";
 import * as C from "./core";
+import { GLASS } from "./glass";
 import { HeartPulse, Phone, QrCode, KeyRound, Unlock } from "lucide-react";
 type View = "home" | "new" | "settings";
 const NAV: { id: View; label: string; icon: LucideIcon; hash: string }[] = [
@@ -56,10 +57,10 @@ function Sidebar({ view, go, stats }: { view: View; go: (v: View) => void; stats
 }
 function TabBar({ view, go }: { view: View; go: (v: View) => void }) {
   return (
-    <nav aria-label="التنقل" className="fixed inset-x-4 bottom-[calc(14px+env(safe-area-inset-bottom))] z-40 mx-auto max-w-[460px] rounded-full border border-[var(--border)] bg-[var(--card)] p-1.5 shadow-[0_0_0_1px_var(--border),0_10px_30px_-4px_rgb(0_0_0/.45)] lg:hidden opacity-100">
+    <nav aria-label="التنقل" className="fy-dock fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 mx-auto max-w-[460px] rounded-[28px] border border-[var(--border)] p-1.5 shadow-[0_18px_40px_-10px_rgba(20,50,90,.45)] lg:hidden">
       <ul className="grid grid-cols-3 gap-1">
         {NAV.map((n) => { const on = n.id === view, Icon = n.icon; return (
-          <li key={n.id}><button type="button" aria-current={on ? "page" : undefined} onClick={() => go(n.id)} className={`fy-focus-in relative flex h-14 w-full flex-col items-center justify-center gap-1 rounded-full text-[12px] font-semibold leading-none transition-colors ${on ? "text-[#f2f8f4]" : "text-muted-foreground"}`}>
+          <li key={n.id}><button type="button" aria-current={on ? "page" : undefined} onClick={() => go(n.id)} className={`fy-focus-in relative flex h-14 w-full flex-col items-center justify-center gap-1 rounded-full text-[12px] font-semibold leading-none transition-colors ${on ? "text-[#fff]" : "text-muted-foreground"}`}>
             {on ? <motion.span layoutId="tab-pill" className="fy-primary absolute inset-0 rounded-full" transition={{ type: "spring", bounce: 0, duration: 0.45 }} /> : null}
             <Icon className="relative h-[20px] w-[20px]" strokeWidth={1.8} /><span className="relative">{n.label}</span>
           </button></li>); })}
@@ -99,7 +100,7 @@ function HomeView() {
         <div className="grid gap-3 sm:gap-4 md:grid-cols-2">
           <Card><CardTitle>افتح بطاقة موجودة</CardTitle>
             <form className="mt-4 grid gap-3" onSubmit={(e) => { e.preventDefault(); open(paste.trim()); }}>
-              <input id="paste" dir="ltr" value={paste} onChange={(e) => setPaste(e.target.value)} placeholder="https://…#r=…" className="fy-focus h-12 rounded-full bg-muted px-5 text-start" />
+              <input id="paste" dir="ltr" value={paste} onChange={(e) => setPaste(e.target.value)} placeholder="https://…#r=…" className="fy-focus h-12 w-full min-w-0 rounded-full bg-muted px-5 text-start" />
               <div className="flex flex-wrap gap-3"><Magnetic onClick={() => open(paste.trim())} className="fy-primary">فتح</Magnetic>
                 <label className="fy-chip fy-focus inline-flex h-12 cursor-pointer items-center gap-1.5 rounded-full px-5 text-sm font-medium"><ImageUp className="h-4 w-4" />مسح QR من صورة<input id="scanfile" type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ""; if (!f) return; const t = await C.decodeImage(f); if (!t) setErr("لم يُعثر على رمز QR في الصورة."); else open(t); }} /></label></div>
             </form>
@@ -216,13 +217,13 @@ function SettingsView({ dark, setDark, accent, setAccent }: { dark: boolean; set
     </motion.div>
   );
 }
-const ACCENTS = [["#9b2335", "عنابي"], ["#1f4e8c", "أزرق"], ["#1d7347", "أخضر"], ["#6d3f9e", "بنفسجي"]];
+const ACCENTS = [["#c9482b", "مرجاني"], ["#257de0", "أزرق"], ["#0f7f6b", "أخضر"], ["#6d3f9e", "بنفسجي"]];
 
 export default function App() {
-  const [hash, setHash] = useState(location.hash.slice(1)), [dark, setDark] = useState(() => localStorage.getItem("sijil-dark") === "1"), [accent, setAccent] = useState(() => localStorage.getItem("sijil-accent") || "#9b2335");
+  const [hash, setHash] = useState(location.hash.slice(1)), [dark, setDark] = useState(() => localStorage.getItem("sijil-xx-dark") === "1"), [accent, setAccent] = useState(() => localStorage.getItem("sijil-xx-accent") || "#c9482b");
   const [, tick] = useState(0);
   useEffect(() => { const h = () => { setHash(location.hash.slice(1)); scrollTop(); tick((x) => x + 1); }; addEventListener("hashchange", h); return () => removeEventListener("hashchange", h); }, []);
-  useEffect(() => { localStorage.setItem("sijil-dark", dark ? "1" : "0"); localStorage.setItem("sijil-accent", accent); document.documentElement.style.background = dark ? "#0a0e0b" : "#e9ebe9"; }, [dark, accent]);
+  useEffect(() => { localStorage.setItem("sijil-xx-dark", dark ? "1" : "0"); localStorage.setItem("sijil-xx-accent", accent); document.documentElement.style.background = dark ? "#0b1622" : "#cfe5f8"; }, [dark, accent]);
   const parsed = useMemo(() => (hash.startsWith("r=") ? C.parse(hash) : null), [hash]);
   const view: View = hash === "new" ? "new" : hash === "settings" ? "settings" : "home";
   const go = (v: View) => { location.hash = NAV.find((n) => n.id === v)!.hash || "#"; };
@@ -230,15 +231,16 @@ export default function App() {
   const demo = parsed?.[1].startsWith("مثال") ?? false;
   return (
     <MotionConfig reducedMotion="user">
-      <style>{STYLE}{FONT_CSS}{"@media print{.fy-root>div>aside,.fy-root nav,.fy-root header,.fy-root footer{display:none!important}.fy-root{background:#fff!important}}"}</style>
+      <style>{STYLE}{FONT_CSS}{GLASS}{"@media print{.fy-root>div>aside,.fy-root nav,.fy-root header,.fy-root footer{display:none!important}.fy-root{background:#fff!important}}"}</style>
       <div dir="rtl" lang="ar" className={`fy-root min-h-screen ${dark ? "fy-dark" : ""}`} style={{ ["--fy-a" as any]: accent }}>
-        <div className="mx-auto flex max-w-[1500px] gap-5 p-3 pb-[120px] lg:p-5 lg:pb-5">
-          <Sidebar view={view} go={go} stats={stats} />
+        <div className="mx-auto flex max-w-[1080px] gap-5 p-4 pb-[120px] lg:p-8 lg:pb-8">
+          
           <div className="min-w-0 flex-1">
-            <header className="mb-5 flex items-center gap-3 px-1 pt-1">
-              <a href="#" className="flex items-center gap-2.5 lg:hidden"><Logo className="h-10 w-10 text-[var(--fy-mark)]" /><Wordmark size={32} /></a>
-              <span className="ms-auto hidden items-center gap-2 rounded-full bg-card px-4 py-2 text-sm text-muted-foreground shadow-[var(--fy-shadow)] sm:flex"><span className="h-2 w-2 rounded-full bg-[var(--fy-700)]" />يعمل بدون إنترنت بعد أول تحميل</span>
-              <button type="button" onClick={() => setDark(!dark)} aria-label={dark ? "الوضع الفاتح" : "الوضع الداكن"} className="fy-focus ms-auto grid h-11 w-11 place-items-center rounded-full bg-card shadow-[var(--fy-shadow)] sm:ms-0">{dark ? <Sun className="h-5 w-5" strokeWidth={1.7} /> : <Moon className="h-5 w-5" strokeWidth={1.7} />}</button>
+            <header className="fy-top px-1 pt-1">
+              <a href="#" className="flex items-center gap-2.5"><Logo className="h-10 w-10 text-[var(--fy-mark)]" /><Wordmark size={32} /></a>
+              <nav aria-label="التنقل الرئيسي" className="fy-tabs bg-card">{NAV.map((n) => { const on = n.id === view, Icon = n.icon; return (<button key={n.id} type="button" aria-current={on ? "page" : undefined} onClick={() => go(n.id)} className={`fy-focus relative flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${on ? "bg-[var(--solid)] text-foreground shadow-[0_6px_18px_-8px_rgba(0,0,0,.4)]" : "text-muted-foreground hover:text-foreground"}`}><Icon className="h-4 w-4" strokeWidth={1.9} />{n.label}</button>); })}</nav>
+              <span className="hidden items-center gap-2 rounded-full bg-card px-4 py-2 text-sm text-muted-foreground xl:flex"><span className="h-2 w-2 rounded-full bg-[var(--fy-700)]" />يعمل بدون إنترنت بعد أول تحميل</span>
+              <button type="button" onClick={() => setDark(!dark)} aria-label={dark ? "الوضع الفاتح" : "الوضع الداكن"} className="fy-focus ms-auto grid h-11 w-11 place-items-center rounded-full bg-card lg:ms-0">{dark ? <Sun className="h-5 w-5" strokeWidth={1.7} /> : <Moon className="h-5 w-5" strokeWidth={1.7} />}</button>
             </header>
             <main>
               {hash.startsWith("r=") && !parsed ? <Card><p role="alert" className="text-[var(--fy-rose)]">رابط البطاقة غير صالح أو مقطوع.</p><a href="#" className="fy-primary mt-3 flex h-12 items-center justify-center rounded-full font-medium">الرئيسية</a></Card> : null}
@@ -248,7 +250,7 @@ export default function App() {
             </main>
             <footer className="mt-8 border-t border-[var(--border)] px-1 pt-4 text-[13px] leading-[1.9] text-[var(--fy-faint)]">
               <p>سجل نموذج تجريبي مفتوح المصدر وليس جهازاً أو خدمة طبية. لا يتم حفظ أي بيانات خارج جهازك.</p>
-              <p>التصميم مبني على قطعة مجانية «Project Management Dashboard» من Code and Chill (21st.dev)، بإعادة تخصيص كاملة. الخطوط: IBM Plex Sans Arabic وعارف رقعة (OFL). المكتبات: qrcode-generator (MIT)، jsQR (Apache-2.0).</p>
+              <p>التصميم مبني على «Liquid Glass Insights Dashboard» من automateflows (21st.dev)، بإعادة تخصيص كاملة. الخطوط: IBM Plex Sans Arabic وعارف رقعة (OFL). المكتبات: qrcode-generator (MIT)، jsQR (Apache-2.0).</p>
             </footer>
           </div>
         </div>
