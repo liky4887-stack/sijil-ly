@@ -5,7 +5,7 @@ import { ArrowUpRight, Check, FilePlus2, Moon, Settings, ShieldAlert, Sun, Lock,
 import { STYLE, FONT_CSS, E_OUT, E_INOUT, viewV, cardV, Card, CardTitle, Chip, Seg, Magnetic, CountUp, ViewHead } from "./kit";
 import * as C from "./core";
 import Land from "./Land";
-import { exportBackup, importBackup, downloadQr, waUrl } from "./extras";
+import { exportBackup, importBackup, downloadQr, downloadLockScreen, waUrl } from "./extras";
 import { GLASS } from "./glass";
 import { HeartPulse, Phone, QrCode, KeyRound, Unlock } from "./icons";
 type View = "home" | "new" | "settings";
@@ -199,6 +199,7 @@ function CardView({ c, demo }: { c: C.Card; demo: boolean }) {
           <div className="mt-4 grid gap-2"><button id="copy" type="button" className="fy-ghost fy-focus flex h-12 items-center justify-center gap-2 rounded-full font-medium" onClick={() => { copy(link); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>{copied ? <Check className="h-5 w-5" /> : <Copy className="h-5 w-5" />}{copied ? "نُسخ" : "نسخ الرابط"}</button>
             <button type="button" className="fy-ghost fy-focus flex h-12 items-center justify-center gap-2 rounded-full font-medium" onClick={() => window.print()}><Printer className="h-5 w-5" />طباعة</button>
             <button type="button" className="fy-ghost fy-focus flex h-12 items-center justify-center gap-2 rounded-full font-medium" onClick={() => { if (!downloadQr(link, "sijil-qr.png")) alert("الرابط أطول من أن يحمله رمز QR."); }}><Download className="h-5 w-5" />حفظ رمز QR كصورة</button>
+            <button id="lockscreen" type="button" className="fy-ghost fy-focus flex h-12 items-center justify-center gap-2 rounded-full font-medium" onClick={async () => { if (!(await downloadLockScreen(link, c[1], c[3], "sijil-lockscreen.png"))) alert("الرابط أطول من أن يحمله رمز QR."); }}><Download className="h-5 w-5" />خلفية شاشة القفل (الاسم والفصيلة والرمز فقط)</button>
             <a href={waUrl("بطاقة طوارئ صحية: " + c[1] + "\n" + link)} target="_blank" rel="noopener noreferrer" className="fy-ghost fy-focus flex h-12 items-center justify-center gap-2 rounded-full font-medium"><Share2 className="h-5 w-5" />إرسال عبر واتساب</a>
             {!demo ? <button type="button" className="fy-ghost fy-focus flex h-12 items-center justify-center gap-2 rounded-full font-medium" onClick={() => { C.pushHist(c); }}><Check className="h-5 w-5" />حفظ على هذا الجهاز</button> : null}</div>
         </Card>
