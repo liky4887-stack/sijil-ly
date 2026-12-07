@@ -5,6 +5,7 @@ import { ArrowUpRight, Check, FilePlus2, Moon, Settings, ShieldAlert, Sun, Lock,
 import { STYLE, FONT_CSS, E_OUT, E_INOUT, viewV, cardV, Card, CardTitle, Chip, Seg, Magnetic, CountUp, ViewHead } from "./kit";
 import * as C from "./core";
 import Land from "./Land";
+import Intro from "./Intro";
 import { exportBackup, importBackup, downloadQr, downloadLockScreen, waUrl } from "./extras";
 import { GLASS } from "./glass";
 import { HeartPulse, Phone, QrCode, KeyRound, Unlock } from "./icons";
@@ -239,7 +240,7 @@ export default function App() {
   const stats = { total: C.getHist().length };
   const demo = false;
   const landing = hash === "";
-  if (landing) return <MotionConfig reducedMotion="user"><style>{FONT_CSS}</style><Land /></MotionConfig>;
+  if (landing) return <MotionConfig reducedMotion="user"><style>{FONT_CSS}</style><><Intro /><Land /></></MotionConfig>;
   return (
     <MotionConfig reducedMotion="user">
       <style>{STYLE}{FONT_CSS}{GLASS}{"@media print{.fy-root>div>aside,.fy-root nav,.fy-root header,.fy-root footer{display:none!important}.fy-root{background:#fff!important}}"}</style>
