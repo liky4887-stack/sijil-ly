@@ -38,4 +38,3 @@ export function decodeImage(file: File): Promise<string | null> {
 export type H = { name: string; hash: string; at: string };
 export const getHist = (): H[] => { try { return JSON.parse(localStorage.getItem("sijil-hist") || "[]"); } catch { return []; } };
 export const pushHist = (c: Card) => { const h = getHist().filter((x) => x.name !== c[1]); h.unshift({ name: c[1], hash: toHash(c), at: today() }); try { localStorage.setItem("sijil-hist", JSON.stringify(h.slice(0, 20))); } catch {} };
-export const demoCard = (): Card => ["1", "مثال: اسم تجريبي", "2000-01-01", "O+", "مثال: البنسلين", "مثال: دواء تجريبي", "مثال: حالة تجريبية", "مثال: جهة اتصال", "+218000000000", today(), ""];
