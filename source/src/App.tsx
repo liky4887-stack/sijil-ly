@@ -52,19 +52,19 @@ function Sidebar({ view, go, stats }: { view: View; go: (v: View) => void; stats
         </ul>
       </div>
       <div className="fy-swirl mx-[18px] mt-auto rounded-[20px] px-4 pb-4 pt-[18px]">
-        <span className="grid h-[26px] w-[26px] place-items-center rounded-full bg-[#eef6f1] text-[#071a10]"><Lock className="h-[14px] w-[14px]" strokeWidth={2} /></span>
+        <span className="grid h-[26px] w-[26px] place-items-center rounded-full bg-[#fbf4d8] text-[#241d0a]"><Lock className="h-[14px] w-[14px]" strokeWidth={2} /></span>
         <p className="mt-3 text-[19px] leading-[1.5]">البطاقة كلها داخل الرابط</p>
-        <p className="mt-1.5 text-xs leading-[1.8] text-[#b9d4c3]">بدون خادم وبدون حساب. بطاقات هذا الجهاز: {stats.total || 0}</p>
+        <p className="mt-1.5 text-xs leading-[1.8] text-[#e4cd7f]">بدون خادم وبدون حساب. بطاقات هذا الجهاز: {stats.total || 0}</p>
       </div>
     </motion.aside>
   );
 }
 function TabBar({ view, go }: { view: View; go: (v: View) => void }) {
   return (
-    <nav aria-label="التنقل" className="fy-dock fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 mx-auto max-w-[460px] rounded-[28px] border border-[var(--border)] p-1.5 shadow-[0_18px_40px_-10px_rgba(20,50,90,.45)] lg:hidden">
+    <nav aria-label="التنقل" className="fy-dock fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 mx-auto max-w-[460px] rounded-[28px] border border-[var(--border)] p-1.5 shadow-[0_18px_40px_-10px_rgba(60,49,15,.45)] lg:hidden">
       <ul className="grid grid-cols-3 gap-1">
         {NAV.map((n) => { const on = n.id === view, Icon = n.icon; return (
-          <li key={n.id}><button type="button" aria-current={on ? "page" : undefined} onClick={() => go(n.id)} className={`fy-focus-in relative flex h-14 w-full flex-col items-center justify-center gap-1 rounded-full text-[12px] font-semibold leading-none transition-colors ${on ? "text-[#fff]" : "text-muted-foreground"}`}>
+          <li key={n.id}><button type="button" aria-current={on ? "page" : undefined} onClick={() => go(n.id)} className={`fy-focus-in relative flex h-14 w-full flex-col items-center justify-center gap-1 rounded-full text-[12px] font-semibold leading-none transition-colors ${on ? "text-[#ffffff]" : "text-muted-foreground"}`}>
             {on ? <motion.span layoutId="tab-pill" className="fy-primary absolute inset-0 rounded-full" transition={{ type: "spring", bounce: 0, duration: 0.45 }} /> : null}
             <Icon className="relative h-[20px] w-[20px]" strokeWidth={1.8} /><span className="relative">{n.label}</span>
           </button></li>); })}
@@ -77,9 +77,9 @@ function StatCard({ title, value, note, hero, icon: Icon }: { title: string; val
   return (
     <motion.article variants={cardV} whileHover={{ y: -2, transition: { duration: 0.2, ease: E_OUT } }} className={`relative min-w-0 rounded-[20px] p-[18px] sm:p-5 ${hero ? "fy-hero" : "bg-card shadow-[var(--fy-shadow)]"}`}>
       <div className="flex items-start justify-between gap-2"><h2 className="text-[15px] font-medium leading-[1.6]">{title}</h2>
-        <span className={`grid h-9 w-9 flex-none place-items-center rounded-full ${hero ? "bg-[#f1f8f3] text-[var(--fy-950)]" : "fy-ghost"}`}><Icon className="h-[17px] w-[17px]" strokeWidth={1.9} /></span></div>
+        <span className={`grid h-9 w-9 flex-none place-items-center rounded-full ${hero ? "bg-[#fcf7e0] text-[var(--fy-950)]" : "fy-ghost"}`}><Icon className="h-[17px] w-[17px]" strokeWidth={1.9} /></span></div>
       <p className="mt-3 text-[42px] font-bold leading-none tracking-[-0.03em]"><CountUp value={value} /></p>
-      <p className={`mt-3 text-[13px] leading-[1.7] ${hero ? "text-[#c3dccb]" : "text-[var(--fy-text)]"}`}>{note}</p>
+      <p className={`mt-3 text-[13px] leading-[1.7] ${hero ? "text-[#ead58d]" : "text-[var(--fy-text)]"}`}>{note}</p>
     </motion.article>
   );
 }
@@ -235,13 +235,13 @@ function SettingsView({ dark, setDark, accent, setAccent }: { dark: boolean; set
     </motion.div>
   );
 }
-const ACCENTS = [["#c9482b", "مرجاني"], ["#257de0", "أزرق"], ["#0f7f6b", "أخضر"], ["#6d3f9e", "بنفسجي"]];
+const ACCENTS = [["#8b7020", "مرجاني"], ["#967a27", "أزرق"], ["#886d1f", "أخضر"], ["#685418", "بنفسجي"]];
 
 export default function App() {
-  const [hash, setHash] = useState(location.hash.slice(1)), [dark, setDark] = useState(() => localStorage.getItem("sijil-xx-dark") !== "0"), [accent, setAccent] = useState(() => localStorage.getItem("sijil-xx-accent") || "#c9482b");
+  const [hash, setHash] = useState(location.hash.slice(1)), [dark, setDark] = useState(() => localStorage.getItem("sijil-xx-dark") === "1"), [accent, setAccent] = useState(() => localStorage.getItem("sijil-xx-accent") || "#8b7020");
   const [, tick] = useState(0);
   useEffect(() => { const h = () => { setHash(location.hash.slice(1)); scrollTop(); tick((x) => x + 1); }; addEventListener("hashchange", h); return () => removeEventListener("hashchange", h); }, []);
-  useEffect(() => { localStorage.setItem("sijil-xx-dark", dark ? "1" : "0"); localStorage.setItem("sijil-xx-accent", accent); document.documentElement.style.background = dark ? "#06141b" : "#d4e8f2"; }, [dark, accent]);
+  useEffect(() => { localStorage.setItem("sijil-xx-dark", dark ? "1" : "0"); localStorage.setItem("sijil-xx-accent", accent); document.documentElement.style.background = dark ? "#241d0a" : "#f4e5ac"; }, [dark, accent]);
   const parsed = useMemo(() => (hash.startsWith("r=") ? C.parse(hash) : null), [hash]);
   const view: View = hash === "new" ? "new" : hash === "settings" ? "settings" : "home";
   const go = (v: View) => { location.hash = NAV.find((n) => n.id === v)!.hash || "#"; };
@@ -258,7 +258,7 @@ export default function App() {
           <div className="min-w-0 flex-1">
             <header className="fy-top px-1 pt-1">
               <a href={landing ? "#" : "#app"} aria-label="الرئيسية" className="flex items-center gap-2.5"><Logo className="h-10 w-10 text-[var(--fy-mark)]" /><Wordmark size={32} /></a>
-              {landing ? null : <nav aria-label="التنقل الرئيسي" className="fy-tabs bg-card">{NAV.map((n) => { const on = n.id === view, Icon = n.icon; return (<button key={n.id} type="button" aria-current={on ? "page" : undefined} onClick={() => go(n.id)} className={`fy-focus relative flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${on ? "bg-[var(--solid)] text-foreground shadow-[0_6px_18px_-8px_rgba(0,0,0,.4)]" : "text-muted-foreground hover:text-foreground"}`}><Icon className="h-4 w-4" strokeWidth={1.9} />{n.label}</button>); })}</nav>}
+              {landing ? null : <nav aria-label="التنقل الرئيسي" className="fy-tabs bg-card">{NAV.map((n) => { const on = n.id === view, Icon = n.icon; return (<button key={n.id} type="button" aria-current={on ? "page" : undefined} onClick={() => go(n.id)} className={`fy-focus relative flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${on ? "bg-[var(--solid)] text-foreground shadow-[0_6px_18px_-8px_rgba(36,29,10,.4)]" : "text-muted-foreground hover:text-foreground"}`}><Icon className="h-4 w-4" strokeWidth={1.9} />{n.label}</button>); })}</nav>}
               <span className="hidden items-center gap-2 rounded-full bg-card px-4 py-2 text-sm text-muted-foreground xl:flex"><span className="h-2 w-2 rounded-full bg-[var(--fy-700)]" />يعمل بدون إنترنت بعد أول تحميل</span>
               <button type="button" onClick={() => setDark(!dark)} aria-label={dark ? "الوضع الفاتح" : "الوضع الداكن"} className="fy-focus ms-auto grid h-11 w-11 place-items-center rounded-full bg-card lg:ms-0">{dark ? <Sun className="h-5 w-5" strokeWidth={1.7} /> : <Moon className="h-5 w-5" strokeWidth={1.7} />}</button>
             </header>

@@ -12,18 +12,18 @@ const TITLES: [string, string, number, number, number, number][] = [
   ["يمسحه من يجدك،", "فتظهر البطاقة.", 0.7, 0.76, 0.9, 0.96],
 ];
 const CSS = `
-.S{--bg:#06141b;--fg:#e9f5f7;--mut:#8fb0b8;--coral:#ff7a59;--teal:#7fd6dd;--glass:rgba(160,225,235,.07);--gb:rgba(160,225,235,.18);background:var(--bg);color:var(--fg);font-family:"Plex","Segoe UI",Tahoma,sans-serif;min-height:100vh;overflow-x:clip}
+.S{--bg:#f9efc9;--fg:#241d0a;--mut:#564614;--coral:#5f4e16;--teal:#392e0e;--glass:rgba(44,36,12,.07);--gb:rgba(44,36,12,.18);background:var(--bg);color:var(--fg);font-family:"Plex","Segoe UI",Tahoma,sans-serif;min-height:100vh;overflow-x:clip}
 .S *{box-sizing:border-box}
 .S .hd{position:fixed;inset-inline:0;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:12px clamp(14px,3vw,32px)}
-.S .gl{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 20px 50px -20px rgba(0,0,0,.6)}
-.S .pill{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:4px 22px 4px 4px;font:600 16px "Plex",sans-serif;text-decoration:none;color:#1a0c08;background:linear-gradient(180deg,#ff9a7c,#ff6f4c);box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 30px -8px rgba(255,122,89,.5);transition:gap .25s}
-.S .pill i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#06141b;color:#fff;font-style:normal}
+.S .gl{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(36,29,10,.28),0 20px 50px -20px rgba(0,0,0,.6)}
+.S .pill{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:4px 22px 4px 4px;font:600 16px "Plex",sans-serif;text-decoration:none;color:#faf2d2;background:linear-gradient(180deg,#4b3e12,#665317);box-shadow:inset 0 1px 0 rgba(36,29,10,.5),0 10px 30px -8px rgba(95,78,22,.5);transition:gap .25s}
+.S .pill i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#f9efc9;color:#241d0a;font-style:normal}
 .S .pill:hover{gap:16px}.S .pill.pad{padding:4px 4px 4px 22px}
 .S a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
-.S .sk{display:block;height:10px;border-radius:10px;background:rgba(160,225,235,.16)}
+.S .sk{display:block;height:10px;border-radius:10px;background:rgba(44,36,12,.16)}
 .S .aur{position:absolute;inset:-10%;filter:blur(60px);z-index:0}
 .S .aur i{position:absolute;border-radius:50%}
-.S .chip{display:inline-flex;gap:6px;align-items:center;border-radius:99px;padding:4px 12px;font-size:12.5px;background:rgba(255,255,255,.08);border:1px solid var(--gb)}
+.S .chip{display:inline-flex;gap:6px;align-items:center;border-radius:99px;padding:4px 12px;font-size:12.5px;background:rgba(36,29,10,.08);border:1px solid var(--gb)}
 .S .tt{position:absolute;inset-inline:0;top:max(76px,13svh);text-align:center;padding:0 16px;pointer-events:none}
 .S .tt h2,.S .tt h1{margin:0;font-weight:700;line-height:1.35;font-size:clamp(34px,6.4vw,66px);letter-spacing:0}
 .S .tt p{margin:14px auto 0;max-width:36ch;color:var(--mut);font-size:clamp(15px,2.2vw,19px);line-height:1.9}
@@ -48,7 +48,7 @@ function Card({ qr, fill, qrP, scan }: { qr: string; fill: MotionValue<number>; 
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><b style={{ fontSize: 15 }}>بطاقة طوارئ صحية</b><span className="chip" style={{ color: "var(--teal)" }}>✓ بدون إنترنت</span></div>
     <div style={{ display: "grid", gap: 14, margin: "20px 0" }}>{rows.map((r, k) => <div key={r[0]} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 18 }}><span style={{ fontSize: 12.5, color: "var(--mut)", flex: "none" }}>{r[0]}</span><div style={{ flex: 1, display: "flex", justifyContent: "flex-start" }}><FillBar p={fill} w={r[1]} k={k} /></div></div>)}</div>
     <motion.div style={{ opacity: qo, scale: qs, filter: qf, display: "grid", placeItems: "center", position: "relative" }}>
-      <div style={{ background: "#fff", padding: 9, borderRadius: 14, position: "relative", overflow: "hidden" }}>{qr ? <img alt="" src={qr} width={150} height={150} style={{ display: "block", imageRendering: "pixelated" }} /> : null}<motion.i style={{ position: "absolute", insetInline: 0, height: 3, top: sy, background: "linear-gradient(90deg,transparent,#ff7a59,transparent)", boxShadow: "0 0 14px #ff7a59" }} /></div>
+      <div style={{ background: "#241d0a", padding: 9, borderRadius: 14, position: "relative", overflow: "hidden" }}>{qr ? <img alt="" src={qr} width={150} height={150} style={{ display: "block", imageRendering: "pixelated" }} /> : null}<motion.i style={{ position: "absolute", insetInline: 0, height: 3, top: sy, background: "linear-gradient(90deg,transparent,#5f4e16,transparent)", boxShadow: "0 0 14px #5f4e16" }} /></div>
     </motion.div>
   </div>;
 }
@@ -58,10 +58,10 @@ function FillBar({ p, w, k }: { p: MotionValue<number>; w: number; k: number }) 
 }
 function Phone({ p, qr }: { p: MotionValue<number>; qr: string }) {
   const y = useTransform(p, [0, 1], ["70%", "0%"]), o = useTransform(p, [0, 0.4, 1], [0, 1, 1]);
-  return <motion.div aria-hidden="true" className="gl" style={{ position: "absolute", left: "50%", bottom: "-6%", width: "min(60vw,250px)", marginLeft: "calc(min(60vw,250px) / -2)", translateX: "var(--px)", height: "min(42svh,380px)", borderRadius: "34px 34px 0 0", y, opacity: o, padding: 14, background: "rgba(6,20,27,.86)", border: "2px solid rgba(255,255,255,.3)", overflow: "hidden" }}>
-    <div style={{ height: 6, width: 64, borderRadius: 6, background: "rgba(255,255,255,.3)", margin: "0 auto 14px" }} />
-    <div style={{ borderRadius: 18, background: "rgba(255,255,255,.08)", padding: 14 }}><b style={{ fontSize: 13 }}>بطاقة طوارئ صحية</b><div style={{ display: "grid", gap: 9, marginTop: 12 }}><i className="sk" style={{ width: "70%" }} /><i className="sk" style={{ width: "50%" }} /><i className="sk" style={{ width: "62%" }} /></div></div>
-    <div style={{ marginTop: 12, borderRadius: 99, background: "linear-gradient(180deg,#ff9a7c,#ff6f4c)", color: "#1a0c08", textAlign: "center", padding: "10px 0", fontWeight: 700, fontSize: 14 }}>اتصال بجهة الطوارئ</div>
+  return <motion.div aria-hidden="true" className="gl" style={{ position: "absolute", left: "50%", bottom: "-6%", width: "min(60vw,250px)", marginLeft: "calc(min(60vw,250px) / -2)", translateX: "var(--px)", height: "min(42svh,380px)", borderRadius: "34px 34px 0 0", y, opacity: o, padding: 14, background: "rgba(249,239,201,.86)", border: "2px solid rgba(36,29,10,.3)", overflow: "hidden" }}>
+    <div style={{ height: 6, width: 64, borderRadius: 6, background: "rgba(36,29,10,.3)", margin: "0 auto 14px" }} />
+    <div style={{ borderRadius: 18, background: "rgba(36,29,10,.08)", padding: 14 }}><b style={{ fontSize: 13 }}>بطاقة طوارئ صحية</b><div style={{ display: "grid", gap: 9, marginTop: 12 }}><i className="sk" style={{ width: "70%" }} /><i className="sk" style={{ width: "50%" }} /><i className="sk" style={{ width: "62%" }} /></div></div>
+    <div style={{ marginTop: 12, borderRadius: 99, background: "linear-gradient(180deg,#4b3e12,#665317)", color: "#faf2d2", textAlign: "center", padding: "10px 0", fontWeight: 700, fontSize: 14 }}>اتصال بجهة الطوارئ</div>
   </motion.div>;
 }
 function Story({ qr }: { qr: string }) {
@@ -81,8 +81,8 @@ function Story({ qr }: { qr: string }) {
   return (
     <div ref={ref} style={{ height: "520svh", position: "relative" }}>
       <motion.div style={{ position: "sticky", top: 0, height: "100svh", padding: pad }}>
-        <motion.div style={{ position: "relative", height: "100%", overflow: "hidden", borderRadius: rad, background: "radial-gradient(120% 90% at 50% 0%,#0f3b4d 0%,#06141b 62%)", isolation: "isolate" }}>
-          <motion.div className="aur" style={{ y: auro }} aria-hidden="true"><i style={{ width: "46vmax", height: "46vmax", background: "#0d5563", top: "10%", insetInlineStart: "-8%", opacity: 0.75 }} /><i style={{ width: "34vmax", height: "34vmax", background: "#12365e", bottom: "-10%", insetInlineEnd: "-6%", opacity: 0.6 }} /><i style={{ width: "24vmax", height: "24vmax", background: "#ff7a59", top: "58%", insetInlineEnd: "30%", opacity: 0.12 }} /></motion.div>
+        <motion.div style={{ position: "relative", height: "100%", overflow: "hidden", borderRadius: rad, background: "radial-gradient(120% 90% at 50% 0%,#d7bd67 0%,#f9efc9 62%)", isolation: "isolate" }}>
+          <motion.div className="aur" style={{ y: auro }} aria-hidden="true"><i style={{ width: "46vmax", height: "46vmax", background: "#bfa143", top: "10%", insetInlineStart: "-8%", opacity: 0.75 }} /><i style={{ width: "34vmax", height: "34vmax", background: "#d9bf6a", bottom: "-10%", insetInlineEnd: "-6%", opacity: 0.6 }} /><i style={{ width: "24vmax", height: "24vmax", background: "#5f4e16", top: "58%", insetInlineEnd: "30%", opacity: 0.12 }} /></motion.div>
           {TITLES.map((_, i) => <T key={i} p={p} i={i} first={i === 0} />)}
           <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "flex-start", zIndex: 2 }}>
             <motion.div style={{ scale: cardS, y: cardY, x: cardX, transformOrigin: "center top" }}><Card qr={qr} fill={fill} qrP={qrP} scan={scan} /></motion.div>
@@ -96,7 +96,7 @@ function Story({ qr }: { qr: string }) {
 function StillStory({ qr }: { qr: string }) {
   const z = { get: () => 1, on: () => () => {} } as any;
   return <div className="still" style={{ padding: "90px 16px 40px", display: "grid", gap: 50 }}>
-    {TITLES.map((t, i) => <div key={i} style={{ textAlign: "center" }}><div className="tt" style={{ position: "relative", top: 0 }}>{i === 0 ? <h1>{t[0]}<br />{t[1]}</h1> : <h2>{t[0]}<br />{t[1]}</h2>}</div>{i === 2 ? <div style={{ display: "grid", placeItems: "center", marginTop: 20 }}><div style={{ background: "#fff", padding: 9, borderRadius: 14 }}>{qr ? <img alt="" src={qr} width={150} height={150} style={{ imageRendering: "pixelated" }} /> : null}</div></div> : null}</div>)}
+    {TITLES.map((t, i) => <div key={i} style={{ textAlign: "center" }}><div className="tt" style={{ position: "relative", top: 0 }}>{i === 0 ? <h1>{t[0]}<br />{t[1]}</h1> : <h2>{t[0]}<br />{t[1]}</h2>}</div>{i === 2 ? <div style={{ display: "grid", placeItems: "center", marginTop: 20 }}><div style={{ background: "#241d0a", padding: 9, borderRadius: 14 }}>{qr ? <img alt="" src={qr} width={150} height={150} style={{ imageRendering: "pixelated" }} /> : null}</div></div> : null}</div>)}
     <div style={{ display: "none" }}>{String(z)}</div>
   </div>;
 }
@@ -112,7 +112,7 @@ export default function Land() {
         <span style={{ flex: 1 }} />
         <nav aria-label="أقسام الصفحة" className="gl" style={{ display: "flex", gap: 18, alignItems: "center", padding: "9px 16px", borderRadius: 99, fontSize: 14 }}>
           {[["#feat", "ما فيه"], ["#limits", "الحدود"]].map((x) => <a key={x[0]} href={x[0]} className="hide-sm" style={{ color: "var(--mut)", textDecoration: "none" }}>{x[1]}</a>)}
-          <a href="#app" style={{ color: "#fff", textDecoration: "none", fontWeight: 600, whiteSpace: "nowrap" }}>افتح التطبيق</a>
+          <a href="#app" style={{ color: "#241d0a", textDecoration: "none", fontWeight: 600, whiteSpace: "nowrap" }}>افتح التطبيق</a>
         </nav>
       </header>
       {rm ? <StillStory qr={qr} /> : <Story qr={qr} />}
@@ -121,13 +121,13 @@ export default function Land() {
       </section>
       <section id="how" style={{ padding: "30px 20px 80px", maxWidth: 1080, margin: "0 auto" }}>
         <h2 style={{ fontSize: "clamp(28px,5vw,48px)", margin: "0 0 28px" }}><Pull text="ثلاث خطوات" /></h2>
-        <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))" }}>{STEPS.map((s, i) => <Rev key={i} delay={i * 0.1}><div className="gl" style={{ borderRadius: 26, padding: 24, height: "100%", minHeight: 220 }}><span style={{ fontSize: 64, fontWeight: 600, lineHeight: 1, color: "rgba(160,225,235,.22)" }}>{["١", "٢", "٣"][i]}</span><h3 style={{ margin: "14px 0 8px", fontSize: 21 }}>{s[0]}</h3><p style={{ margin: 0, color: "var(--mut)", lineHeight: 1.95 }}>{s[1]}</p></div></Rev>)}</div>
+        <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,300px),1fr))" }}>{STEPS.map((s, i) => <Rev key={i} delay={i * 0.1}><div className="gl" style={{ borderRadius: 26, padding: 24, height: "100%", minHeight: 220 }}><span style={{ fontSize: 64, fontWeight: 600, lineHeight: 1, color: "rgba(44,36,12,.22)" }}>{["١", "٢", "٣"][i]}</span><h3 style={{ margin: "14px 0 8px", fontSize: 21 }}>{s[0]}</h3><p style={{ margin: 0, color: "var(--mut)", lineHeight: 1.95 }}>{s[1]}</p></div></Rev>)}</div>
       </section>
       <section id="feat" style={{ padding: "20px 20px 90px", maxWidth: 1080, margin: "0 auto" }}>
         <h2 style={{ fontSize: "clamp(28px,5vw,48px)", margin: "0 0 28px" }}><Pull text="ما فيه فعلاً اليوم" /></h2>
         <div style={{ display: "grid", gap: 16, gridTemplateColumns: "repeat(auto-fit,minmax(min(100%,320px),1fr))" }}>
           <Rev><div className="gl" style={{ borderRadius: 26, padding: 24, height: "100%" }}><h3 style={{ margin: "0 0 14px" }}>بطاقة بكل ما يلزم المسعف</h3><div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>{["فصيلة الدم", "الحساسية", "الأدوية", "الحالات المزمنة", "جهة اتصال"].map((x) => <span key={x} className="chip">{x}</span>)}</div></div></Rev>
-          <Rev delay={0.08}><div className="gl" style={{ borderRadius: 26, padding: 24, height: "100%" }}><h3 style={{ margin: "0 0 14px" }}>ملاحظات مشفّرة برقم سري</h3><div style={{ display: "flex", gap: 8, alignItems: "center" }}>{[0, 1, 2, 3].map((k) => <span key={k} style={{ width: 38, height: 46, borderRadius: 12, border: "1px solid var(--gb)", display: "grid", placeItems: "center", background: "rgba(255,255,255,.05)" }}>•</span>)}</div><p style={{ margin: "14px 0 0", color: "var(--mut)", lineHeight: 1.9, fontSize: 14 }}>اختيارية، وإن نسيت الرقم فلا استرجاع.</p></div></Rev>
+          <Rev delay={0.08}><div className="gl" style={{ borderRadius: 26, padding: 24, height: "100%" }}><h3 style={{ margin: "0 0 14px" }}>ملاحظات مشفّرة برقم سري</h3><div style={{ display: "flex", gap: 8, alignItems: "center" }}>{[0, 1, 2, 3].map((k) => <span key={k} style={{ width: 38, height: 46, borderRadius: 12, border: "1px solid var(--gb)", display: "grid", placeItems: "center", background: "rgba(36,29,10,.05)" }}>•</span>)}</div><p style={{ margin: "14px 0 0", color: "var(--mut)", lineHeight: 1.9, fontSize: 14 }}>اختيارية، وإن نسيت الرقم فلا استرجاع.</p></div></Rev>
           <Rev delay={0.16}><div className="gl" style={{ borderRadius: 26, padding: 24, height: "100%" }}><h3 style={{ margin: "0 0 10px" }}>رمز QR وواتساب وطباعة</h3><p style={{ margin: 0, color: "var(--mut)", lineHeight: 1.95 }}>احفظ الرمز كصورة، أرسل الرابط بواتساب، أو اطبع البطاقة.</p></div></Rev>
           <Rev><div className="gl" style={{ borderRadius: 26, padding: 24, height: "100%" }}><h3 style={{ margin: "0 0 10px" }}>يعمل بلا إنترنت</h3><p style={{ margin: 0, color: "var(--mut)", lineHeight: 1.95 }}>القراءة والكتابة كلها داخل المتصفح. لا حساب ولا خادم.</p></div></Rev>
           <Rev delay={0.08}><div className="gl" style={{ borderRadius: 26, padding: 24, height: "100%" }}><h3 style={{ margin: "0 0 10px" }}>مسح من صورة</h3><p style={{ margin: 0, color: "var(--mut)", lineHeight: 1.95 }}>اختر لقطة شاشة لرمز بطاقة وسيفتحها التطبيق.</p></div></Rev>

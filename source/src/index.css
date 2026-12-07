@@ -1,4 +1,4 @@
-@import "tailwindcss"; @source "./**/*.tsx"; html{background:#06141b}
+@import "tailwindcss"; @source "./**/*.tsx"; html{background:#241d0a}
 
 button,a[href]{transition-property:transform,background-color,color,box-shadow;transition-duration:.16s;transition-timing-function:cubic-bezier(.23,1,.32,1)}
 button:not(:disabled):active,a.fy-primary:active{transform:scale(.97)}

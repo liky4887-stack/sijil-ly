@@ -30,14 +30,14 @@ export async function downloadLockScreen(link: string, name: string, blood: stri
   let q; try { q = qrcode(0, "L"); q.addData(link); q.make(); } catch { return false; }
   try { await document.fonts.load("700 64px 'Readex Pro'"); } catch {}
   const W = 1170, H = 2532, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d")!;
-  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#0f3b4d"); bg.addColorStop(1, "#06141b"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
-  g.direction = "rtl"; g.textAlign = "center"; g.fillStyle = "#e9f5f7";
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#FBF4D6"); bg.addColorStop(1, "#F1DE9A"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  g.direction = "rtl"; g.textAlign = "center"; g.fillStyle = "#241d0a";
   g.font = "700 74px 'Readex Pro', sans-serif"; g.fillText("بطاقة طوارئ صحية", W / 2, 1000);
   g.font = "600 92px 'Readex Pro', sans-serif"; g.fillText(name.slice(0, 28), W / 2, 1130);
-  if (blood && blood !== "غير معروفة") { g.fillStyle = "#ff9a7c"; g.font = "700 84px 'Readex Pro', sans-serif"; g.fillText("فصيلة الدم  " + blood, W / 2, 1250); }
+  if (blood && blood !== "غير معروفة") { g.fillStyle = "#8a6f1f"; g.font = "700 84px 'Readex Pro', sans-serif"; g.fillText("فصيلة الدم  " + blood, W / 2, 1250); }
   const n = q.getModuleCount(), cell = Math.floor(640 / (n + 6)), pad = cell * 3, size = n * cell + pad * 2, x0 = (W - size) / 2, y0 = 1330;
   g.fillStyle = "#fff"; g.beginPath(); g.roundRect(x0, y0, size, size, 28); g.fill(); g.fillStyle = "#000";
   for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect(x0 + pad + k * cell, y0 + pad + r * cell, cell, cell);
-  g.fillStyle = "#8fb0b8"; g.font = "400 48px 'Readex Pro', sans-serif"; g.fillText("امسح الرمز بأي كاميرا", W / 2, y0 + size + 90);
+  g.fillStyle = "#4d3f12"; g.font = "400 48px 'Readex Pro', sans-serif"; g.fillText("امسح الرمز بأي كاميرا", W / 2, y0 + size + 90);
   save(file, c.toDataURL("image/png")); return true;
 }
