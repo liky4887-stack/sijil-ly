@@ -87,6 +87,11 @@ const inp = "fy-focus h-12 w-full min-w-0 rounded-2xl bg-muted px-4 text-start";
 function Field({ label, children }: { label: string; children: ReactNode }) { return <label className="block text-sm font-medium text-muted-foreground">{label}<div className="mt-1.5 text-foreground">{children}</div></label>; }
 
 /* ---- home ---- */
+function FirstRun({ k, title, steps }: { k: string; title: string; steps: string[] }) {
+  const [on, setOn] = useState(() => { try { return localStorage.getItem(k) !== "1"; } catch { return true; } });
+  if (!on) return null;
+  return <section id="firstrun" aria-label="البداية السريعة" className="noprint mb-4 rounded-3xl border border-[var(--border)] bg-muted p-5"><div className="flex items-start justify-between gap-3"><h2 className="text-lg font-bold">{title}</h2><button id="fr-close" type="button" onClick={() => { try { localStorage.setItem(k, "1"); } catch {} setOn(false); }} className="h-11 flex-none rounded-full px-4 text-sm font-medium underline">فهمت، أخفِ</button></div><ol className="mt-3 grid gap-2.5 text-sm leading-[1.9]">{steps.map((t, i) => <li key={i} className="flex gap-3"><b className="grid h-7 w-7 flex-none place-items-center rounded-full bg-card">{i + 1}</b><span>{t}</span></li>)}</ol></section>;
+}
 function HomeView() {
   const [paste, setPaste] = useState(""), [err, setErr] = useState("");
   const h = C.getHist();
@@ -198,8 +203,8 @@ function CardView({ c, demo }: { c: C.Card; demo: boolean }) {
         </Card>
         <Card><CardTitle>رمز QR</CardTitle>
           <div id="qr" className="mx-auto mt-4 grid place-items-center rounded-2xl bg-white p-3">{qr ? <img alt="رمز QR للبطاقة" src={qr} width={236} height={236} style={{ width: 236, height: 236 }} /> : <p className="p-6 text-sm text-black">الرابط أطول من أن يحمله رمز QR.</p>}</div>
-          <label className="mt-3 flex items-center gap-2 text-sm"><input id="en-toggle" type="checkbox" checked={en} onChange={(e) => { setEn(e.target.checked); localStorage.setItem("sijil-en", e.target.checked ? "1" : "0"); }} />أضف تسميات إنجليزية للطباعة والسفر <span className="text-xs text-muted-foreground">(التسميات فقط، وبياناتك كما كتبتها)</span></label>
-          <p className="mt-3 text-sm leading-[1.8] text-muted-foreground">اطبعه أو خذ لقطة شاشة واجعله خلفية شاشة القفل.</p>
+          <label className="noprint mt-3 flex items-center gap-2 text-sm"><input id="en-toggle" type="checkbox" checked={en} onChange={(e) => { setEn(e.target.checked); localStorage.setItem("sijil-en", e.target.checked ? "1" : "0"); }} />أضف تسميات إنجليزية للطباعة والسفر <span className="text-xs text-muted-foreground">(التسميات فقط، وبياناتك كما كتبتها)</span></label>
+          <p className="noprint mt-3 text-sm leading-[1.8] text-muted-foreground">اطبعه أو خذ لقطة شاشة واجعله خلفية شاشة القفل.</p>
           <div className="mt-4 grid gap-2"><button id="copy" type="button" className="fy-ghost fy-focus flex h-12 items-center justify-center gap-2 rounded-full font-medium" onClick={() => { copy(link); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>{copied ? <Check className="h-5 w-5" /> : <Copy className="h-5 w-5" />}{copied ? "نُسخ" : "نسخ الرابط"}</button>
             <button type="button" className="fy-ghost fy-focus flex h-12 items-center justify-center gap-2 rounded-full font-medium" onClick={() => window.print()}><Printer className="h-5 w-5" />طباعة</button>
             <button type="button" className="fy-ghost fy-focus flex h-12 items-center justify-center gap-2 rounded-full font-medium" onClick={() => { if (!downloadQr(link, "sijil-qr.png")) alert("الرابط أطول من أن يحمله رمز QR."); }}><Download className="h-5 w-5" />حفظ رمز QR كصورة</button>
@@ -246,13 +251,13 @@ export default function App() {
   if (landing) return <MotionConfig reducedMotion="user"><style>{FONT_CSS}</style><><Intro /><Land /></></MotionConfig>;
   return (
     <MotionConfig reducedMotion="user">
-      <style>{STYLE}{FONT_CSS}{GLASS}{"@media print{.fy-root>div>aside,.fy-root nav,.fy-root header,.fy-root footer{display:none!important}.fy-root{background:#fff!important}}"}</style>
+      <style>{STYLE}{FONT_CSS}{GLASS}{"@media print{.fy-root>div>aside,.fy-root nav,.fy-root header,.fy-root footer{display:none!important}.fy-root{background:#fff!important}*{background:#fff!important;color:#000!important;border-color:#999!important}*{box-shadow:none!important;backdrop-filter:none!important;text-shadow:none!important}button,[role=status],.noprint,nav,header,footer,aside,.fy-dock,.fy-top,.fy-ghost,.fy-primary{display:none!important}#c-name{font-size:30px}}"}</style>
       <div dir="rtl" lang="ar" className={`fy-root min-h-screen ${dark ? "fy-dark" : ""}`} style={{ ["--fy-a" as any]: accent }}>
         <div className="mx-auto flex max-w-[1080px] gap-5 p-4 pb-[120px] lg:p-8 lg:pb-8">
           
           <div className="min-w-0 flex-1">
             <header className="fy-top px-1 pt-1">
-              <a href={landing ? "#" : "#app"} className="flex items-center gap-2.5"><Logo className="h-10 w-10 text-[var(--fy-mark)]" /><Wordmark size={32} /></a>
+              <a href={landing ? "#" : "#app"} aria-label="الرئيسية" className="flex items-center gap-2.5"><Logo className="h-10 w-10 text-[var(--fy-mark)]" /><Wordmark size={32} /></a>
               {landing ? null : <nav aria-label="التنقل الرئيسي" className="fy-tabs bg-card">{NAV.map((n) => { const on = n.id === view, Icon = n.icon; return (<button key={n.id} type="button" aria-current={on ? "page" : undefined} onClick={() => go(n.id)} className={`fy-focus relative flex items-center gap-2 rounded-full px-4 py-2.5 text-sm font-semibold transition-colors ${on ? "bg-[var(--solid)] text-foreground shadow-[0_6px_18px_-8px_rgba(0,0,0,.4)]" : "text-muted-foreground hover:text-foreground"}`}><Icon className="h-4 w-4" strokeWidth={1.9} />{n.label}</button>); })}</nav>}
               <span className="hidden items-center gap-2 rounded-full bg-card px-4 py-2 text-sm text-muted-foreground xl:flex"><span className="h-2 w-2 rounded-full bg-[var(--fy-700)]" />يعمل بدون إنترنت بعد أول تحميل</span>
               <button type="button" onClick={() => setDark(!dark)} aria-label={dark ? "الوضع الفاتح" : "الوضع الداكن"} className="fy-focus ms-auto grid h-11 w-11 place-items-center rounded-full bg-card lg:ms-0">{dark ? <Sun className="h-5 w-5" strokeWidth={1.7} /> : <Moon className="h-5 w-5" strokeWidth={1.7} />}</button>
@@ -260,7 +265,7 @@ export default function App() {
             <main>
               {hash.startsWith("r=") && !parsed ? <Card><p role="alert" className="text-[var(--fy-rose)]">رابط البطاقة غير صالح أو مقطوع.</p><a href="#app" className="fy-primary mt-3 flex h-12 items-center justify-center rounded-full font-medium">الرئيسية</a></Card> : null}
               <AnimatePresence mode="wait">
-                {parsed ? <CardView key={C.toHash(parsed).slice(-20)} c={parsed} demo={demo} /> : view === "new" ? <NewView key="n" /> : view === "settings" ? <SettingsView key="s" dark={dark} setDark={setDark} accent={accent} setAccent={setAccent} /> : <HomeView key="h" />}
+                {parsed ? <CardView key={C.toHash(parsed).slice(-20)} c={parsed} demo={demo} /> : view === "new" ? <NewView key="n" /> : view === "settings" ? <SettingsView key="s" dark={dark} setDark={setDark} accent={accent} setAccent={setAccent} /> : <><FirstRun k="sijil-fr" title="ثلاث خطوات للبدء" steps={["اكتب بياناتك الطارئة: فصيلة الدم والحساسية والأدوية وجهة اتصال.", "احفظ رمز QR كصورة واجعله خلفية شاشة القفل، أو اطبعه.", "البيانات داخل الرابط نفسه ولا تُرسل لأي خادم. بطاقتك غير موثّقة طبياً."]} /><HomeView key="h" /></>}
               </AnimatePresence>
             </main>
             <footer className="mt-8 border-t border-[var(--border)] px-1 pt-4 text-[13px] leading-[1.9] text-[var(--fy-faint)]">
