@@ -1,10 +1,11 @@
+import { WM } from "./wm";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion, useAnimate, useReducedMotion } from "motion/react";
-import { ArrowUpRight, Check, FilePlus2, Moon, Settings, ShieldAlert, Sun, Lock, Copy, Printer, ImageUp, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Check, FilePlus2, Moon, Settings, ShieldAlert, Sun, Lock, Copy, Printer, ImageUp, type LucideIcon } from "./icons";
 import { STYLE, FONT_CSS, E_OUT, E_INOUT, viewV, cardV, Card, CardTitle, Chip, Seg, Magnetic, CountUp, ViewHead } from "./kit";
 import * as C from "./core";
 import { GLASS } from "./glass";
-import { HeartPulse, Phone, QrCode, KeyRound, Unlock } from "lucide-react";
+import { HeartPulse, Phone, QrCode, KeyRound, Unlock } from "./icons";
 type View = "home" | "new" | "settings";
 const NAV: { id: View; label: string; icon: LucideIcon; hash: string }[] = [
   { id: "home", label: "بطاقاتي", icon: HeartPulse, hash: "" },
@@ -19,7 +20,7 @@ function Logo({ className = "" }: { className?: string }) {
     </svg>
   );
 }
-const Wordmark = ({ size = 30 }: { size?: number }) => <span className="fy-wm" style={{ fontSize: size }}>سجل</span>;
+const Wordmark = WM;
 const scrollTop = () => window.scrollTo(0, 0);
 const copy = (t: string) => navigator.clipboard?.writeText(t).catch(() => {});
 /* ---------------- shell ---------------- */
@@ -250,7 +251,7 @@ export default function App() {
             </main>
             <footer className="mt-8 border-t border-[var(--border)] px-1 pt-4 text-[13px] leading-[1.9] text-[var(--fy-faint)]">
               <p>سجل نموذج تجريبي مفتوح المصدر وليس جهازاً أو خدمة طبية. لا يتم حفظ أي بيانات خارج جهازك.</p>
-              <p>التصميم مبني على «Liquid Glass Insights Dashboard» من automateflows (21st.dev)، بإعادة تخصيص كاملة. الخطوط: IBM Plex Sans Arabic وعارف رقعة (OFL). المكتبات: qrcode-generator (MIT)، jsQR (Apache-2.0).</p>
+              <p>التصميم مبني على «Liquid Glass Insights Dashboard» من automateflows (21st.dev)، بإعادة تخصيص كاملة. الخطوط: Readex Pro وعارف رقعة (OFL). المكتبات: qrcode-generator (MIT)، jsQR (Apache-2.0).</p>
             </footer>
           </div>
         </div>
