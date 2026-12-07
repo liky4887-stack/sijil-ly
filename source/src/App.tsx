@@ -170,22 +170,23 @@ function NewView() {
 
 /* ---- card ---- */
 function CardView({ c, demo }: { c: C.Card; demo: boolean }) {
-  const [pin, setPin] = useState(""), [note, setNote] = useState<string | null>(null), [bad, setBad] = useState(false), [copied, setCopied] = useState(false);
+  const [pin, setPin] = useState(""), [note, setNote] = useState<string | null>(null), [bad, setBad] = useState(false), [copied, setCopied] = useState(false), [en, setEn] = useState(() => localStorage.getItem("sijil-en") === "1");
+  const E = (t: string) => en ? <span dir="ltr" className="mx-2 text-xs opacity-80">{t}</span> : null;
   const link = location.href.split("#")[0] + "#" + C.toHash(c);
   let qr = ""; try { qr = C.qrDataUrl(link, 3); } catch {}
   const tel = C.telOf(c[8]);
   const age = c[2] ? Math.floor((Date.now() - new Date(c[2]).getTime()) / 31557600000) : null;
-  const rows: [string, string][] = [["الحساسية", c[4]], ["الأدوية الحالية", c[5]], ["حالات مزمنة", c[6]]];
+  const rows: [string, string, string][] = [["الحساسية", c[4], "Allergies"], ["الأدوية الحالية", c[5], "Current medications"], ["حالات مزمنة", c[6], "Chronic conditions"]];
   return (
     <motion.div key="card" variants={viewV} initial="hidden" animate="show" exit="exit">
       <div id="status" role="status" className="mb-3 rounded-2xl bg-[var(--fy-amber-bg)] px-4 py-3 leading-[1.8] text-[var(--fy-amber)]"><ShieldAlert className="me-2 inline h-5 w-5" />{demo ? "بطاقة تجريبية: كل بياناتها مثال." : "بيانات مدخلة من صاحب البطاقة وغير موثّقة طبياً."}</div>
       {(() => { const t = Date.parse(c[9]); const m = Number.isFinite(t) ? Math.floor((Date.now() - t) / 2629800000) : 0; return m >= 12 ? <div id="stale" className="mb-3 rounded-2xl bg-[var(--fy-amber-bg)] px-4 py-3 leading-[1.8] text-[var(--fy-amber)]">أُنشئت هذه البطاقة قبل {m} شهراً تقريباً. راجع الأدوية والحالات وجهة الاتصال إن تغيّر شيء، وأنشئ بطاقة محدّثة.</div> : null; })()}
       <div className="grid gap-3 sm:gap-4 md:grid-cols-[1fr_300px]">
         <Card><div id="paper">
-          <div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="text-sm text-muted-foreground">بطاقة طوارئ صحية</p><h1 id="c-name" className="mt-1 break-words text-[28px] font-bold leading-[1.4]">{c[1]}</h1>{age !== null && age >= 0 && age < 130 ? <p className="text-muted-foreground">العمر: {age} سنة</p> : null}</div>
-            <div className="grid h-20 w-20 flex-none place-items-center rounded-3xl bg-[var(--fy-rose-bg)] text-center text-[var(--fy-rose)]"><div><small className="block text-[11px]">فصيلة الدم</small><b id="c-blood" dir="ltr" className="text-[26px]">{c[3] === "غير معروفة" ? "؟" : c[3]}</b></div></div></div>
-          <dl className="mt-5 grid gap-3">{rows.map(([k, v]) => <div key={k} className="rounded-2xl bg-muted px-4 py-3"><dt className="text-sm text-muted-foreground">{k}</dt><dd className="mt-0.5 break-words font-medium">{v || "لم تُذكر"}</dd></div>)}</dl>
-          <div className="mt-3 rounded-2xl bg-muted px-4 py-3"><p className="text-sm text-muted-foreground">جهة اتصال للطوارئ</p><p className="mt-0.5 break-words font-medium">{c[7] || "لم تُذكر"}</p>
+          <div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="text-sm text-muted-foreground">بطاقة طوارئ صحية{E("Emergency health card")}</p><h1 id="c-name" className="mt-1 break-words text-[28px] font-bold leading-[1.4]">{c[1]}</h1>{age !== null && age >= 0 && age < 130 ? <p className="text-muted-foreground">العمر: {age} سنة</p> : null}</div>
+            <div className="grid h-20 w-20 flex-none place-items-center rounded-3xl bg-[var(--fy-rose-bg)] text-center text-[var(--fy-rose)]"><div><small className="block text-[11px]">فصيلة الدم{en ? <span dir="ltr" className="block">Blood type</span> : null}</small><b id="c-blood" dir="ltr" className="text-[26px]">{c[3] === "غير معروفة" ? "؟" : c[3]}</b></div></div></div>
+          <dl className="mt-5 grid gap-3">{rows.map(([k, v, e]) => <div key={k} className="rounded-2xl bg-muted px-4 py-3"><dt className="text-sm text-muted-foreground">{k}{E(e)}</dt><dd className="mt-0.5 break-words font-medium">{v || "لم تُذكر"}</dd></div>)}</dl>
+          <div className="mt-3 rounded-2xl bg-muted px-4 py-3"><p className="text-sm text-muted-foreground">جهة اتصال للطوارئ{E("Emergency contact")}</p><p className="mt-0.5 break-words font-medium">{c[7] || "لم تُذكر"}</p>
             {tel ? <a id="call" href={"tel:" + tel} className="fy-primary mt-3 flex h-12 items-center justify-center gap-2 rounded-full font-medium"><Phone className="h-5 w-5" /><span dir="ltr">{c[8]}</span></a> : c[8] ? <p dir="ltr" className="mt-1 text-start">{c[8]}</p> : null}</div>
         </div>
           {c[10] ? <div className="mt-3 rounded-2xl border border-dashed border-[var(--border)] p-4"><p className="flex items-center gap-2 font-medium"><KeyRound className="h-5 w-5" />ملاحظات مشفّرة</p>
@@ -197,6 +198,7 @@ function CardView({ c, demo }: { c: C.Card; demo: boolean }) {
         </Card>
         <Card><CardTitle>رمز QR</CardTitle>
           <div id="qr" className="mx-auto mt-4 grid place-items-center rounded-2xl bg-white p-3">{qr ? <img alt="رمز QR للبطاقة" src={qr} width={236} height={236} style={{ width: 236, height: 236 }} /> : <p className="p-6 text-sm text-black">الرابط أطول من أن يحمله رمز QR.</p>}</div>
+          <label className="mt-3 flex items-center gap-2 text-sm"><input id="en-toggle" type="checkbox" checked={en} onChange={(e) => { setEn(e.target.checked); localStorage.setItem("sijil-en", e.target.checked ? "1" : "0"); }} />أضف تسميات إنجليزية للطباعة والسفر <span className="text-xs text-muted-foreground">(التسميات فقط، وبياناتك كما كتبتها)</span></label>
           <p className="mt-3 text-sm leading-[1.8] text-muted-foreground">اطبعه أو خذ لقطة شاشة واجعله خلفية شاشة القفل.</p>
           <div className="mt-4 grid gap-2"><button id="copy" type="button" className="fy-ghost fy-focus flex h-12 items-center justify-center gap-2 rounded-full font-medium" onClick={() => { copy(link); setCopied(true); setTimeout(() => setCopied(false), 1500); }}>{copied ? <Check className="h-5 w-5" /> : <Copy className="h-5 w-5" />}{copied ? "نُسخ" : "نسخ الرابط"}</button>
             <button type="button" className="fy-ghost fy-focus flex h-12 items-center justify-center gap-2 rounded-full font-medium" onClick={() => window.print()}><Printer className="h-5 w-5" />طباعة</button>
