@@ -41,3 +41,21 @@ export async function downloadLockScreen(link: string, name: string, blood: stri
   g.fillStyle = "#4d3f12"; g.font = "400 48px 'Readex Pro', sans-serif"; g.fillText("امسح الرمز بأي كاميرا", W / 2, y0 + size + 90);
   save(file, c.toDataURL("image/png")); return true;
 }
+
+/** Wallet-size card PNG (85.6 x 54 mm at 300 dpi = 1011 x 638): name, blood type, QR. Details stay behind the QR. */
+export async function downloadWalletCard(link: string, name: string, blood: string, file: string): Promise<boolean> {
+  let q; try { q = qrcode(0, "L"); q.addData(link); q.make(); } catch { return false; }
+  try { await document.fonts.load("700 40px 'Readex Pro'"); } catch {}
+  const W = 1011, H = 638, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d")!;
+  g.fillStyle = "#FFFFFF"; g.fillRect(0, 0, W, H);
+  g.strokeStyle = "#c9aa4a"; g.lineWidth = 6; g.beginPath(); g.roundRect(14, 14, W - 28, H - 28, 36); g.stroke();
+  g.direction = "rtl"; g.textAlign = "right"; g.fillStyle = "#241d0a";
+  g.font = "700 40px 'Readex Pro', sans-serif"; g.fillText("بطاقة طوارئ صحية", W - 60, 110);
+  g.font = "600 52px 'Readex Pro', sans-serif"; g.fillText(name.slice(0, 18), W - 60, 250);
+  if (blood && blood !== "غير معروفة") { g.fillStyle = "#6b5414"; g.font = "700 46px 'Readex Pro', sans-serif"; g.fillText("فصيلة الدم  " + blood, W - 60, 330); }
+  g.fillStyle = "#4d3f12"; g.font = "400 28px 'Readex Pro', sans-serif"; g.fillText("امسح الرمز بأي كاميرا", W - 60, 560);
+  const n = q.getModuleCount(), cell = Math.max(2, Math.floor(400 / (n + 4))), pad = cell * 2, size = n * cell + pad * 2, x0 = 60, y0 = Math.round((H - size) / 2) + 20;
+  g.fillStyle = "#fff"; g.fillRect(x0, y0, size, size); g.fillStyle = "#000";
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (q.isDark(r, k)) g.fillRect(x0 + pad + k * cell, y0 + pad + r * cell, cell, cell);
+  save(file, c.toDataURL("image/png")); return true;
+}
