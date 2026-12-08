@@ -155,6 +155,23 @@ function NewView() {
           <Field label="حالات مزمنة"><input id="f-cond" className={inp} value={f.cond} onChange={set("cond")} maxLength={300} /></Field>
         </div></Card>
         <div className="grid content-start gap-3 sm:gap-4">
+          <section id="preview" aria-label="معاينة البطاقة" className="wpv">
+            <style>{`.wpv{border:1.5px solid rgb(218,192,108);border-radius:24px;padding:18px 18px 8px;background:#ffffff;position:relative;overflow:hidden}
+.wpv::before{content:"";position:absolute;inset-inline:0;top:0;height:6px;background:rgb(243,226,164)}
+.wpv small{display:block;font-size:12px;opacity:.72;margin:4px 0 10px}
+.wpv .r{display:grid;grid-template-columns:96px 1fr;gap:10px;align-items:center;padding:9px 0;border-top:1px solid rgba(138,111,31,.25);min-height:40px}
+.wpv .r:first-of-type{border-top:0}
+.wpv .k{font-size:12.5px;opacity:.72}
+.wpv .v{font-size:15.5px;font-weight:600;overflow-wrap:anywhere}
+.wpv .g{display:block;height:10px;border-radius:8px;background:rgba(138,111,31,.2);width:55%}`}</style>
+            <small>معاينة البطاقة كما سيراها من يمسح الرمز. تتحدث أثناء الكتابة ولا تُحفظ. الملاحظات المشفّرة لا تظهر هنا.</small>
+            <div className="r"><span className="k">الاسم</span>{f.name.trim() ? <span className="v">{f.name}</span> : <span className="g" aria-hidden="true" />}</div>
+            <div className="r"><span className="k">فصيلة الدم</span>{f.blood && f.blood !== "غير معروفة" ? <span className="v">{f.blood}</span> : <span className="g" aria-hidden="true" />}</div>
+            <div className="r"><span className="k">الحساسية</span>{f.all.trim() ? <span className="v">{f.all}</span> : <span className="g" aria-hidden="true" />}</div>
+            <div className="r"><span className="k">الأدوية</span>{f.med.trim() ? <span className="v">{f.med}</span> : <span className="g" aria-hidden="true" />}</div>
+            <div className="r"><span className="k">حالات مزمنة</span>{f.cond.trim() ? <span className="v">{f.cond}</span> : <span className="g" aria-hidden="true" />}</div>
+            <div className="r"><span className="k">جهة الاتصال</span>{f.ecn.trim() ? <span className="v">{f.ecn}</span> : <span className="g" aria-hidden="true" />}</div>
+          </section>
           <Card><CardTitle>جهة اتصال للطوارئ</CardTitle><div className="mt-4 grid gap-4">
             <Field label="الاسم والصلة"><input id="f-ecn" className={inp} value={f.ecn} onChange={set("ecn")} maxLength={80} /></Field>
             <Field label="رقم الهاتف"><input id="f-ecp" dir="ltr" inputMode="tel" className={inp} value={f.ecp} onChange={set("ecp")} maxLength={20} /></Field>
