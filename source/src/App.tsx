@@ -1,3 +1,4 @@
+import { Lifecycle } from "./fx";
 import { WM } from "./wm";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion, useAnimate, useReducedMotion } from "motion/react";
@@ -64,7 +65,7 @@ function TabBar({ view, go }: { view: View; go: (v: View) => void }) {
     <nav aria-label="التنقل" className="fy-dock fixed inset-x-3 bottom-[calc(12px+env(safe-area-inset-bottom))] z-40 mx-auto max-w-[460px] rounded-[28px] border border-[var(--border)] p-1.5 shadow-[0_18px_40px_-10px_rgba(60,49,15,.45)] lg:hidden">
       <ul className="grid grid-cols-3 gap-1">
         {NAV.map((n) => { const on = n.id === view, Icon = n.icon; return (
-          <li key={n.id}><button type="button" aria-current={on ? "page" : undefined} onClick={() => go(n.id)} className={`fy-focus-in relative flex h-14 w-full flex-col items-center justify-center gap-1 rounded-full text-[12px] font-semibold leading-none transition-colors ${on ? "text-[#241d0a]" : "text-muted-foreground"}`}>
+          <li key={n.id}><button type="button" aria-current={on ? "page" : undefined} onClick={() => go(n.id)} className={`fy-focus-in relative flex h-14 w-full flex-col items-center justify-center gap-1 rounded-full text-[12px] font-semibold leading-none transition-colors ${on ? "text-[#ffffff]" : "text-muted-foreground"}`}>
             {on ? <motion.span layoutId="tab-pill" className="fy-primary absolute inset-0 rounded-full" transition={{ type: "spring", bounce: 0, duration: 0.45 }} /> : null}
             <Icon className="relative h-[20px] w-[20px]" strokeWidth={1.8} /><span className="relative">{n.label}</span>
           </button></li>); })}
@@ -119,9 +120,7 @@ function HomeView() {
             {h.length ? <ul className="mt-3 grid gap-2">{h.map((x) => <li key={x.hash}><a href={"#" + x.hash} className="fy-focus flex items-center justify-between gap-3 rounded-2xl bg-muted px-4 py-3 hover:bg-[var(--fy-soft)]"><b className="min-w-0 truncate">{x.name}</b><small className="text-[var(--fy-faint)]">{x.at}</small></a></li>)}</ul> : <p className="mt-3 leading-[1.9] text-muted-foreground">لا توجد بطاقات بعد. أنشئ بطاقتك الأولى وستظهر هنا.</p>}
           </Card>
         </div>
-        <Card><CardTitle>كيف تعمل؟</CardTitle>
-          <ol className="mt-4 grid gap-4 md:grid-cols-3">{["تكتب بياناتك الطارئة: الاسم، فصيلة الدم، الحساسية، الأدوية، الحالات المزمنة، وجهة اتصال.", "تحصل على رابط ورمز QR. اطبعه، أو احفظه كصورة على شاشة القفل أو في المحفظة.", "عند الطوارئ، يمسح أي شخص الرمز بكاميرا هاتفه فتظهر البطاقة بوضوح مع زر اتصال. ملاحظاتك الحساسة اختيارية ومشفّرة برقم سري."].map((t, i) => <li key={i} className="flex gap-3 leading-[1.9]"><span className="fy-primary grid h-8 w-8 flex-none place-items-center rounded-full text-sm font-bold">{i + 1}</span><span className="text-muted-foreground">{t}</span></li>)}</ol>
-        </Card>
+        <Lifecycle title="كيف تعمل؟" color="#f3e2a4" steps={[["اكتب","تكتب بياناتك الطارئة: الاسم، فصيلة الدم، الحساسية، الأدوية، الحالات المزمنة، وجهة اتصال."],["احفظ","تحصل على رابط ورمز QR. اطبعه، أو احفظه كصورة على شاشة القفل أو في المحفظة."],["يُمسح","عند الطوارئ، يمسح أي شخص الرمز بكاميرا هاتفه فتظهر البطاقة بوضوح مع زر اتصال. ملاحظاتك الحساسة اختيارية ومشفّرة برقم سري."]]} />
         <Card><CardTitle>ما الذي لا يفعله؟</CardTitle>
           <ul className="mt-3 list-disc space-y-2 ps-5 leading-[1.9] text-muted-foreground"><li>البيانات مدخلة من صاحبها وغير موثّقة طبياً ولا من جهة صحية. لا تُستخدم بديلاً عن السجل الطبي.</li><li>أي شخص يملك الرمز أو الرابط يقرأ بيانات البطاقة الأساسية. لا تضع فيها ما لا تريد أن يراه من يجد الرمز.</li><li>الملاحظات المشفّرة محمية برقم سري تختاره. إن نسيته فلا يمكن استعادتها.</li><li>لا يوجد مستخدمون حتى الآن، وهو نموذج أولي يعمل فعلاً. لا يرتبط بأي نظام صحي.</li></ul>
         </Card>
