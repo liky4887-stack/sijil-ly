@@ -1,4 +1,5 @@
 import { Lifecycle } from "./fx";
+import CamScan from "./cam";
 import { WM } from "./wm";
 import { useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { AnimatePresence, MotionConfig, motion, useAnimate, useReducedMotion } from "motion/react";
@@ -112,7 +113,7 @@ function HomeView() {
             <form className="mt-4 grid gap-3" onSubmit={(e) => { e.preventDefault(); open(paste.trim()); }}>
               <input id="paste" dir="ltr" value={paste} onChange={(e) => setPaste(e.target.value)} placeholder="https://…#r=…" className="fy-focus h-12 w-full min-w-0 rounded-full bg-muted px-5 text-start" />
               <div className="flex flex-wrap gap-3"><Magnetic onClick={() => open(paste.trim())} className="fy-primary">فتح</Magnetic>
-                <label className="fy-chip fy-focus inline-flex h-12 cursor-pointer items-center gap-1.5 rounded-full px-5 text-sm font-medium"><ImageUp className="h-4 w-4" />مسح QR من صورة<input id="scanfile" type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ""; if (!f) return; const t = await C.decodeImage(f); if (!t) setErr("لم يُعثر على رمز QR في الصورة."); else open(t); }} /></label></div>
+                <label className="fy-chip fy-focus inline-flex h-12 cursor-pointer items-center gap-1.5 rounded-full px-5 text-sm font-medium"><ImageUp className="h-4 w-4" />مسح QR من صورة<input id="scanfile" type="file" accept="image/*" hidden onChange={async (e) => { const f = e.target.files?.[0]; e.target.value = ""; if (!f) return; const t = await C.decodeImage(f); if (!t) setErr("لم يُعثر على رمز QR في الصورة."); else open(t); }} /></label><CamScan className="fy-chip fy-focus inline-flex h-12 cursor-pointer items-center gap-1.5 rounded-full px-5 text-sm font-medium" onText={open} /></div>
             </form>
             {err ? <p id="home-err" role="alert" className="mt-3 rounded-2xl bg-[var(--fy-rose-bg)] px-4 py-2.5 text-sm text-[var(--fy-rose)]">{err}</p> : null}
           </Card>
@@ -201,7 +202,7 @@ function CardView({ c, demo }: { c: C.Card; demo: boolean }) {
   return (
     <motion.div key="card" variants={viewV} initial="hidden" animate="show" exit="exit">
       <div id="status" role="status" className="mb-3 rounded-2xl bg-[var(--fy-amber-bg)] px-4 py-3 leading-[1.8] text-[var(--fy-amber)]"><ShieldAlert className="me-2 inline h-5 w-5" />{demo ? "بطاقة تجريبية: كل بياناتها مثال." : "بيانات مدخلة من صاحب البطاقة وغير موثّقة طبياً."}</div>
-      {(() => { const t = Date.parse(c[9]); const m = Number.isFinite(t) ? Math.floor((Date.now() - t) / 2629800000) : 0; return m >= 12 ? <div id="stale" className="mb-3 rounded-2xl bg-[var(--fy-amber-bg)] px-4 py-3 leading-[1.8] text-[var(--fy-amber)]">أُنشئت هذه البطاقة قبل {m} شهراً تقريباً. راجع الأدوية والحالات وجهة الاتصال إن تغيّر شيء، وأنشئ بطاقة محدّثة.</div> : null; })()}
+      {(() => { const t = Date.parse(c[9]); const m = Number.isFinite(t) ? Math.floor((Date.now() - t) / 2629800000) : 0; return m >= 6 ? <div id="stale" className="mb-3 rounded-2xl bg-[var(--fy-amber-bg)] px-4 py-3 leading-[1.8] text-[var(--fy-amber)]">أُنشئت هذه البطاقة قبل {m} أشهر تقريباً. يُنصح بمراجعة بطاقة الطوارئ كل ستة أشهر وعند أي تغيّر في الأدوية أو الحالات أو رقم جهة الاتصال، ثم إنشاء بطاقة محدّثة.</div> : null; })()}
       <div className="grid gap-3 sm:gap-4 md:grid-cols-[1fr_300px]">
         <Card><div id="paper">
           <div className="flex items-start justify-between gap-3"><div className="min-w-0"><p className="text-sm text-muted-foreground">بطاقة طوارئ صحية{E("Emergency health card")}</p><h1 id="c-name" className="mt-1 break-words text-[28px] font-bold leading-[1.4]">{c[1]}</h1>{age !== null && age >= 0 && age < 130 ? <p className="text-muted-foreground">العمر: {age} سنة</p> : null}</div>
