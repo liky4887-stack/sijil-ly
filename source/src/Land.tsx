@@ -47,14 +47,14 @@ function Card({ qr, fill, qrP, scan }: { qr: string; fill: MotionValue<number>; 
   return <div className="gl" style={{ width: "min(84vw,360px)", borderRadius: 30, padding: 22, position: "relative" }}>
     <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}><b style={{ fontSize: 15 }}>بطاقة طوارئ صحية</b><span className="chip" style={{ color: "var(--teal)" }}>✓ بدون إنترنت</span></div>
     <div style={{ display: "grid", gap: 14, margin: "20px 0" }}>{rows.map((r, k) => <div key={r[0]} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", gap: 18 }}><span style={{ fontSize: 12.5, color: "var(--mut)", flex: "none" }}>{r[0]}</span><div style={{ flex: 1, display: "flex", justifyContent: "flex-start" }}><FillBar p={fill} w={r[1]} k={k} /></div></div>)}</div>
-    <motion.div style={{ opacity: qo, scale: qs, filter: qf, display: "grid", placeItems: "center", position: "relative" }}>
+    <div aria-hidden="true" style={{ width: 168, height: 168, margin: "0 auto", borderRadius: 16, border: "1.5px dashed rgba(173,144,55,.55)", display: "grid", placeItems: "center", fontSize: 12, color: "var(--mut)" }}>رمز QR يظهر هنا</div><motion.div style={{ opacity: qo, scale: qs, filter: qf, display: "grid", placeItems: "center", position: "relative", marginTop: -168 }}>
       <div style={{ background: "#241d0a", padding: 9, borderRadius: 14, position: "relative", overflow: "hidden" }}>{qr ? <img alt="" src={qr} width={150} height={150} style={{ display: "block", imageRendering: "pixelated" }} /> : null}<motion.i style={{ position: "absolute", insetInline: 0, height: 3, top: sy, background: "linear-gradient(90deg,transparent,#5f4e16,transparent)", boxShadow: "0 0 14px #5f4e16" }} /></div>
     </motion.div>
   </div>;
 }
 function FillBar({ p, w, k }: { p: MotionValue<number>; w: number; k: number }) {
   const s = useTransform(p, [k * 0.2, k * 0.2 + 0.4], [0, 1], { clamp: true });
-  return <motion.i className="sk" style={{ width: `${w * 100}%`, scaleX: s, transformOrigin: "right" }} />;
+  return <span aria-hidden="true" style={{ display: "block", width: `${w * 100}%`, height: 10, borderRadius: 10, background: "rgba(173,144,55,.2)", overflow: "hidden" }}><motion.i className="sk" style={{ width: "100%", scaleX: s, transformOrigin: "right", background: "rgba(173,144,55,.55)" }} /></span>;
 }
 function Phone({ p, qr }: { p: MotionValue<number>; qr: string }) {
   const y = useTransform(p, [0, 1], ["70%", "0%"]), o = useTransform(p, [0, 0.4, 1], [0, 1, 1]);
