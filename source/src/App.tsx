@@ -52,9 +52,9 @@ function Sidebar({ view, go, stats }: { view: View; go: (v: View) => void; stats
         </ul>
       </div>
       <div className="fy-swirl mx-[18px] mt-auto rounded-[20px] px-4 pb-4 pt-[18px]">
-        <span className="grid h-[26px] w-[26px] place-items-center rounded-full bg-[#fbf4d8] text-[#241d0a]"><Lock className="h-[14px] w-[14px]" strokeWidth={2} /></span>
+        <span className="grid h-[26px] w-[26px] place-items-center rounded-full bg-[#ffffff] text-[#241d0a]"><Lock className="h-[14px] w-[14px]" strokeWidth={2} /></span>
         <p className="mt-3 text-[19px] leading-[1.5]">البطاقة كلها داخل الرابط</p>
-        <p className="mt-1.5 text-xs leading-[1.8] text-[#e4cd7f]">بدون خادم وبدون حساب. بطاقات هذا الجهاز: {stats.total || 0}</p>
+        <p className="mt-1.5 text-xs leading-[1.8] text-[#fbf4d6]">بدون خادم وبدون حساب. بطاقات هذا الجهاز: {stats.total || 0}</p>
       </div>
     </motion.aside>
   );
@@ -77,9 +77,9 @@ function StatCard({ title, value, note, hero, icon: Icon }: { title: string; val
   return (
     <motion.article variants={cardV} whileHover={{ y: -2, transition: { duration: 0.2, ease: E_OUT } }} className={`relative min-w-0 rounded-[20px] p-[18px] sm:p-5 ${hero ? "fy-hero" : "bg-card shadow-[var(--fy-shadow)]"}`}>
       <div className="flex items-start justify-between gap-2"><h2 className="text-[15px] font-medium leading-[1.6]">{title}</h2>
-        <span className={`grid h-9 w-9 flex-none place-items-center rounded-full ${hero ? "bg-[#fcf7e0] text-[var(--fy-950)]" : "fy-ghost"}`}><Icon className="h-[17px] w-[17px]" strokeWidth={1.9} /></span></div>
+        <span className={`grid h-9 w-9 flex-none place-items-center rounded-full ${hero ? "bg-[#ffffff] text-[var(--fy-950)]" : "fy-ghost"}`}><Icon className="h-[17px] w-[17px]" strokeWidth={1.9} /></span></div>
       <p className="mt-3 text-[42px] font-bold leading-none tracking-[-0.03em]"><CountUp value={value} /></p>
-      <p className={`mt-3 text-[13px] leading-[1.7] ${hero ? "text-[#ead58d]" : "text-[var(--fy-text)]"}`}>{note}</p>
+      <p className={`mt-3 text-[13px] leading-[1.7] ${hero ? "text-[#fdf8e7]" : "text-[var(--fy-text)]"}`}>{note}</p>
     </motion.article>
   );
 }
@@ -235,13 +235,13 @@ function SettingsView({ dark, setDark, accent, setAccent }: { dark: boolean; set
     </motion.div>
   );
 }
-const ACCENTS = [["#8b7020", "مرجاني"], ["#967a27", "أزرق"], ["#886d1f", "أخضر"], ["#685418", "بنفسجي"]];
+const ACCENTS = [["#8e7322", "مرجاني"], ["#b19339", "أزرق"], ["#886d1f", "أخضر"], ["#685418", "بنفسجي"]];
 
 export default function App() {
-  const [hash, setHash] = useState(location.hash.slice(1)), [dark, setDark] = useState(() => localStorage.getItem("sijil-xx-dark") === "1"), [accent, setAccent] = useState(() => localStorage.getItem("sijil-xx-accent") || "#8b7020");
+  const [hash, setHash] = useState(location.hash.slice(1)), [dark, setDark] = useState(() => localStorage.getItem("sijil-xx-dark") === "1"), [accent, setAccent] = useState(() => localStorage.getItem("sijil-xx-accent") || "#8e7322");
   const [, tick] = useState(0);
   useEffect(() => { const h = () => { setHash(location.hash.slice(1)); scrollTop(); tick((x) => x + 1); }; addEventListener("hashchange", h); return () => removeEventListener("hashchange", h); }, []);
-  useEffect(() => { localStorage.setItem("sijil-xx-dark", dark ? "1" : "0"); localStorage.setItem("sijil-xx-accent", accent); document.documentElement.style.background = dark ? "#241d0a" : "#f4e5ac"; }, [dark, accent]);
+  useEffect(() => { localStorage.setItem("sijil-xx-dark", dark ? "1" : "0"); localStorage.setItem("sijil-xx-accent", accent); document.documentElement.style.background = dark ? "#241d0a" : "#ffffff"; }, [dark, accent]);
   const parsed = useMemo(() => (hash.startsWith("r=") ? C.parse(hash) : null), [hash]);
   const view: View = hash === "new" ? "new" : hash === "settings" ? "settings" : "home";
   const go = (v: View) => { location.hash = NAV.find((n) => n.id === v)!.hash || "#"; };

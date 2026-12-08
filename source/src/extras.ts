@@ -30,7 +30,7 @@ export async function downloadLockScreen(link: string, name: string, blood: stri
   let q; try { q = qrcode(0, "L"); q.addData(link); q.make(); } catch { return false; }
   try { await document.fonts.load("700 64px 'Readex Pro'"); } catch {}
   const W = 1170, H = 2532, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d")!;
-  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#FBF4D6"); bg.addColorStop(1, "#F1DE9A"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
+  const bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#FFFFFF"); bg.addColorStop(1, "#F1DE9A"); g.fillStyle = bg; g.fillRect(0, 0, W, H);
   g.direction = "rtl"; g.textAlign = "center"; g.fillStyle = "#241d0a";
   g.font = "700 74px 'Readex Pro', sans-serif"; g.fillText("بطاقة طوارئ صحية", W / 2, 1000);
   g.font = "600 92px 'Readex Pro', sans-serif"; g.fillText(name.slice(0, 28), W / 2, 1130);

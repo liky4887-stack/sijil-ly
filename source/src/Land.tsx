@@ -12,12 +12,12 @@ const TITLES: [string, string, number, number, number, number][] = [
   ["يمسحه من يجدك،", "فتظهر البطاقة.", 0.7, 0.76, 0.9, 0.96],
 ];
 const CSS = `
-.S{--bg:#f9efc9;--fg:#241d0a;--mut:#564614;--coral:#5f4e16;--teal:#392e0e;--glass:rgba(44,36,12,.07);--gb:rgba(44,36,12,.18);background:var(--bg);color:var(--fg);font-family:"Plex","Segoe UI",Tahoma,sans-serif;min-height:100vh;overflow-x:clip}
+.S{--bg:#ffffff;--fg:#241d0a;--mut:#564614;--coral:#5f4e16;--teal:#392e0e;--glass:rgba(255,255,255,.9);--gb:rgba(138,111,31,.35);background:var(--bg);color:var(--fg);font-family:"Plex","Segoe UI",Tahoma,sans-serif;min-height:100vh;overflow-x:clip}
 .S *{box-sizing:border-box}
 .S .hd{position:fixed;inset-inline:0;top:0;z-index:50;display:flex;align-items:center;gap:14px;padding:12px clamp(14px,3vw,32px)}
 .S .gl{background:var(--glass);border:1px solid var(--gb);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);box-shadow:inset 0 1px 0 rgba(36,29,10,.28),0 20px 50px -20px rgba(0,0,0,.6)}
-.S .pill{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:4px 22px 4px 4px;font:600 16px "Plex",sans-serif;text-decoration:none;color:#faf2d2;background:linear-gradient(180deg,#4b3e12,#665317);box-shadow:inset 0 1px 0 rgba(36,29,10,.5),0 10px 30px -8px rgba(95,78,22,.5);transition:gap .25s}
-.S .pill i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#f9efc9;color:#241d0a;font-style:normal}
+.S .pill{display:inline-flex;align-items:center;gap:10px;border-radius:99px;padding:4px 22px 4px 4px;font:600 16px "Plex",sans-serif;text-decoration:none;color:#ffffff;background:linear-gradient(180deg,#4b3e12,#665317);box-shadow:inset 0 1px 0 rgba(36,29,10,.5),0 10px 30px -8px rgba(95,78,22,.5);transition:gap .25s}
+.S .pill i{display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:#ffffff;color:#241d0a;font-style:normal}
 .S .pill:hover{gap:16px}.S .pill.pad{padding:4px 4px 4px 22px}
 .S a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
 .S .sk{display:block;height:10px;border-radius:10px;background:rgba(44,36,12,.16)}
@@ -58,10 +58,10 @@ function FillBar({ p, w, k }: { p: MotionValue<number>; w: number; k: number }) 
 }
 function Phone({ p, qr }: { p: MotionValue<number>; qr: string }) {
   const y = useTransform(p, [0, 1], ["70%", "0%"]), o = useTransform(p, [0, 0.4, 1], [0, 1, 1]);
-  return <motion.div aria-hidden="true" className="gl" style={{ position: "absolute", left: "50%", bottom: "-6%", width: "min(60vw,250px)", marginLeft: "calc(min(60vw,250px) / -2)", translateX: "var(--px)", height: "min(42svh,380px)", borderRadius: "34px 34px 0 0", y, opacity: o, padding: 14, background: "rgba(249,239,201,.86)", border: "2px solid rgba(36,29,10,.3)", overflow: "hidden" }}>
+  return <motion.div aria-hidden="true" className="gl" style={{ position: "absolute", left: "50%", bottom: "-6%", width: "min(60vw,250px)", marginLeft: "calc(min(60vw,250px) / -2)", translateX: "var(--px)", height: "min(42svh,380px)", borderRadius: "34px 34px 0 0", y, opacity: o, padding: 14, background: "rgba(255,255,255,.86)", border: "2px solid rgba(36,29,10,.3)", overflow: "hidden" }}>
     <div style={{ height: 6, width: 64, borderRadius: 6, background: "rgba(36,29,10,.3)", margin: "0 auto 14px" }} />
     <div style={{ borderRadius: 18, background: "rgba(36,29,10,.08)", padding: 14 }}><b style={{ fontSize: 13 }}>بطاقة طوارئ صحية</b><div style={{ display: "grid", gap: 9, marginTop: 12 }}><i className="sk" style={{ width: "70%" }} /><i className="sk" style={{ width: "50%" }} /><i className="sk" style={{ width: "62%" }} /></div></div>
-    <div style={{ marginTop: 12, borderRadius: 99, background: "linear-gradient(180deg,#4b3e12,#665317)", color: "#faf2d2", textAlign: "center", padding: "10px 0", fontWeight: 700, fontSize: 14 }}>اتصال بجهة الطوارئ</div>
+    <div style={{ marginTop: 12, borderRadius: 99, background: "linear-gradient(180deg,#4b3e12,#665317)", color: "#ffffff", textAlign: "center", padding: "10px 0", fontWeight: 700, fontSize: 14 }}>اتصال بجهة الطوارئ</div>
   </motion.div>;
 }
 function Story({ qr }: { qr: string }) {
@@ -81,8 +81,8 @@ function Story({ qr }: { qr: string }) {
   return (
     <div ref={ref} style={{ height: "520svh", position: "relative" }}>
       <motion.div style={{ position: "sticky", top: 0, height: "100svh", padding: pad }}>
-        <motion.div style={{ position: "relative", height: "100%", overflow: "hidden", borderRadius: rad, background: "radial-gradient(120% 90% at 50% 0%,#d7bd67 0%,#f9efc9 62%)", isolation: "isolate" }}>
-          <motion.div className="aur" style={{ y: auro }} aria-hidden="true"><i style={{ width: "46vmax", height: "46vmax", background: "#bfa143", top: "10%", insetInlineStart: "-8%", opacity: 0.75 }} /><i style={{ width: "34vmax", height: "34vmax", background: "#d9bf6a", bottom: "-10%", insetInlineEnd: "-6%", opacity: 0.6 }} /><i style={{ width: "24vmax", height: "24vmax", background: "#5f4e16", top: "58%", insetInlineEnd: "30%", opacity: 0.12 }} /></motion.div>
+        <motion.div style={{ position: "relative", height: "100%", overflow: "hidden", borderRadius: rad, background: "radial-gradient(90% 55% at 50% 0%,#fbf3d3 0%,#ffffff 70%)", isolation: "isolate" }}>
+          <motion.div className="aur" style={{ y: auro }} aria-hidden="true"><i style={{ width: "46vmax", height: "46vmax", background: "#f1e2a6", top: "6%", insetInlineStart: "-8%", opacity: 0.28 }} /><i style={{ width: "34vmax", height: "34vmax", background: "#f8edc0", bottom: "-10%", insetInlineEnd: "-6%", opacity: 0.25 }} /><i style={{ width: "24vmax", height: "24vmax", background: "#5f4e16", top: "58%", insetInlineEnd: "30%", opacity: 0.04 }} /></motion.div>
           {TITLES.map((_, i) => <T key={i} p={p} i={i} first={i === 0} />)}
           <div style={{ position: "absolute", inset: 0, display: "flex", justifyContent: "center", alignItems: "flex-start", zIndex: 2 }}>
             <motion.div style={{ scale: cardS, y: cardY, x: cardX, transformOrigin: "center top" }}><Card qr={qr} fill={fill} qrP={qrP} scan={scan} /></motion.div>

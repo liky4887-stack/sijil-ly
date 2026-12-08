@@ -1,7 +1,7 @@
 import { IntroShell, BASE } from "./introkit";
 const D = "M594.0 0.0C626.0 0.0 643.0 -17.0 643.0 -49.0V-189.0C558.0 -189.0 541.0 -198.0 541.0 -236.0V-756.0H521.0L420.0 -616.0L455.0 -58.0C402.0 -25.0 296.0 -2.0 216.0 -2.0C116.0 -2.0 46.0 -38.0 46.0 -143.0C46.0 -186.0 58.0 -235.0 66.0 -271.0H46.0C27.0 -213.0 8.0 -129.0 8.0 -45.0C8.0 87.0 55.0 184.0 191.0 184.0C285.0 184.0 378.0 138.0 418.0 115.0L484.0 -63.0C508.0 -20.0 544.0 0.0 594.0 0.0ZM1248.0 0.0C1280.0 0.0 1297.0 -17.0 1297.0 -49.0V-189.0C1177.0 -189.0 1123.0 -193.0 1101.0 -224.0H1193.0L1236.0 -344.0L1231.0 -357.0H1187.0C1023.0 -357.0 912.0 -477.0 812.0 -477.0C762.0 -477.0 713.0 -447.0 686.0 -422.0L640.0 -304.0L649.0 -296.0C677.0 -300.0 707.0 -303.0 727.0 -303.0C797.0 -303.0 883.0 -268.0 992.0 -244.0C934.0 -211.0 852.0 -189.0 699.0 -189.0H644.0C612.0 -189.0 595.0 -172.0 595.0 -140.0V0.0C721.0 0.0 770.0 -39.0 855.0 -124.0C907.0 -176.0 955.0 -224.0 1045.0 -224.0H1060.0V-171.0C1060.0 -60.0 1096.0 0.0 1248.0 0.0ZM1065.0 185.0C1066.0 184.0 1066.0 169.0 1065.0 168.0L968.0 71.0L870.0 169.0V184.0L968.0 282.0ZM1914.0 -442.0H1894.0L1832.0 -283.0C1876.0 -249.0 1905.0 -227.0 1937.0 -181.0L1727.0 -229.0L1748.0 -320.0L1719.0 -327.0L1685.0 -207.0C1655.0 -190.0 1619.0 -185.0 1585.0 -185.0C1540.0 -185.0 1486.0 -196.0 1448.0 -214.0L1494.0 -299.0L1468.0 -313.0L1402.0 -203.0C1362.0 -192.0 1348.0 -189.0 1298.0 -189.0C1265.0 -189.0 1249.0 -173.0 1249.0 -140.0V0.0C1283.0 0.0 1316.0 -5.0 1348.0 -26.0L1369.0 -65.0C1404.0 -28.0 1454.0 0.0 1518.0 0.0C1572.0 0.0 1635.0 -20.0 1653.0 -79.0L1903.0 -15.0L1951.0 -178.0C1991.0 -312.0 1980.0 -351.0 1914.0 -442.0Z";
 const CSS = BASE + `.Ix.S .skip{background:rgba(44,36,12,.12);color:#241d0a;border:1px solid rgba(44,36,12,.25);backdrop-filter:blur(8px)}
-.S .glow{position:absolute;width:140vmax;height:140vmax;background:radial-gradient(circle,#d7bd67 0%,rgba(249,239,201,0) 55%);animation:sglow 2s ease-out both}
+.S .glow{position:absolute;width:140vmax;height:140vmax;background:radial-gradient(circle,#fbf3d3 0%,rgba(255,255,255,0) 55%);animation:sglow 2s ease-out both}
 @keyframes sglow{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
 .S .stack{position:relative;display:grid;justify-items:center;gap:26px}
 .S .card{position:relative;width:min(70vw,250px);aspect-ratio:1;border-radius:34px;background:rgba(44,36,12,.07);border:1px solid rgba(44,36,12,.25);backdrop-filter:blur(14px);box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden;animation:scard .7s cubic-bezier(.16,1,.3,1) both}
@@ -20,7 +20,7 @@ const CSS = BASE + `.Ix.S .skip{background:rgba(44,36,12,.12);color:#241d0a;bord
 .S .wmk{width:min(34vw,130px);color:#241d0a;opacity:0;transform:translateY(14px);animation:swm .6s 1.2s cubic-bezier(.16,1,.3,1) forwards}
 @keyframes swm{to{opacity:1;transform:none}}`;
 export default function Intro() {
-  return <IntroShell cls="Ix S" css={CSS} bg="#f9efc9">
+  return <IntroShell cls="Ix S" css={CSS} bg="#ffffff">
     <div className="glow" />
     <div className="stack">
       <div className="card"><i className="fp a" /><i className="fp b" /><i className="fp c" />
