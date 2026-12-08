@@ -270,6 +270,7 @@ export default function App() {
               </AnimatePresence>
             </main>
             <footer className="mt-8 border-t border-[var(--border)] px-1 pt-4 text-[13px] leading-[1.9] text-[var(--fy-faint)]">
+            <p><a href="#about" style={{ color: "inherit" }}>عن المشروع</a> · <a href="#privacy" style={{ color: "inherit" }}>الخصوصية</a> · <a href="#terms" style={{ color: "inherit" }}>الشروط</a></p>
               <p>سجل نموذج أولي مفتوح المصدر وليس جهازاً أو خدمة طبية. لا يتم حفظ أي بيانات خارج جهازك.</p>
               <p>التصميم مبني على «Liquid Glass Insights Dashboard» من automateflows (21st.dev)، بإعادة تخصيص كاملة. الخطوط: Readex Pro وعارف رقعة (OFL). المكتبات: qrcode-generator (MIT)، jsQR (Apache-2.0).</p>
             </footer>

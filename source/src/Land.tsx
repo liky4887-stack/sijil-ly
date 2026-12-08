@@ -144,6 +144,7 @@ export default function Land() {
       </section>
       <footer style={{ borderTop: "1px solid var(--gb)", padding: "24px 20px 40px", fontSize: 13, lineHeight: 1.95, color: "var(--mut)" }}>
         <div style={{ maxWidth: 1080, margin: "0 auto" }}>
+            <p><a href="#about" style={{ color: "inherit" }}>عن المشروع</a> · <a href="#privacy" style={{ color: "inherit" }}>الخصوصية</a> · <a href="#terms" style={{ color: "inherit" }}>الشروط</a></p>
           <p style={{ margin: 0 }}>سجل نموذج أولي مفتوح المصدر. لا حساب ولا خادم، وبياناتك على جهازك.</p>
           <p style={{ margin: "6px 0 0" }}>أسلوب الصفحة مستلهم من فكرة الفيلم المرتبط بالتمرير، بكود أصلي، وبنمط الزجاج السائل من تصميم automateflows (21st.dev). الخطوط: Readex Pro وعارف رقعة (OFL). المكتبات: qrcode-generator (MIT)، motion (MIT).</p>
         </div>
